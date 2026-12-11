@@ -14,11 +14,6 @@ const Seo = ({ title, description, path, noindex = false }) => {
     description: homeData.bio,
     url: siteConfig.siteUrl,
     image,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Vilnius",
-      addressCountry: "LT",
-    },
     sameAs: [
       siteConfig.socialLinks.linkedin,
       siteConfig.socialLinks.github,

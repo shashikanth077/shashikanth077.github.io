@@ -1,6 +1,5 @@
 import {
   careerTimeline,
-  education,
   timelineIntro,
 } from "../constants";
 
@@ -45,42 +44,6 @@ const Timeline = () => {
           ))}
         </div>
 
-        {/* Education Highlight */}
-        <div className="education-card reveal">
-          <div className="education-icon">🎓</div>
-          <div className="education-degree">{education.degree}</div>
-          <div className="education-school">{education.school}</div>
-          <div className="education-location">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            {education.location} · {education.period}
-          </div>
-          {education.bachelor && (
-            <div
-              style={{
-                marginTop: 16,
-                paddingTop: 16,
-                borderTop: "1px solid var(--border)",
-              }}
-            >
-              <div style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--text-heading)" }}>
-                {education.bachelor.degree}
-              </div>
-              <div style={{ fontSize: "0.8125rem", color: "var(--text-muted)", marginTop: 2 }}>
-                {education.bachelor.school} · {education.bachelor.location} · {education.bachelor.period}
-              </div>
-            </div>
-          )}
-        </div>
       </div>
     </section>
   );

@@ -3,11 +3,11 @@ export const siteConfig = {
   fullName: "Shashikanth Hosur Ramegowda",
   shortName: "Shashikanth H R",
   pageTitle:
-    "Shashikanth H R — Full-Stack & AI Engineer | Node.js, React, RAG",
+    "Shashikanth H R — Full-Stack Software Engineer",
   cvFile: "/Shashikanth_Hosur_Ramegowda.pdf",
   siteUrl: "https://shashikant-hr.me",
   description:
-    "Full-Stack Developer and AI Engineering student specializing in scalable web applications, retrieval-augmented generation, and agentic AI systems across healthcare, energy, banking, insurance, and retail. Experienced in React, Node.js, Python, FastAPI, Pydantic, TypeScript, GraphQL, LangChain, and LangGraph.",
+    "Full-stack software engineer with 10+ years of experience building scalable web applications and practical AI systems. Experienced in React, Node.js, TypeScript, Python, FastAPI, and modern cloud technologies.",
   ogImage: "/img/hero/profile.png",
   socialLinks: {
     linkedin: "https://www.linkedin.com/in/shashikanth-hr/",
@@ -38,7 +38,7 @@ export const navItems = [
 export const heroTitles = [
   "Full-Stack Developer",
   "Node.js & React.js Specialist",
-  "AI Engineering Student",
+  "AI Engineer",
   "Technical Leader",
 ];
 
@@ -71,10 +71,9 @@ export const marqueeItems = [
 export const homeData = {
   firstName: "Shashikanth",
   lastName: "H R",
-  designation: "Full-Stack Developer | Node.js & React.js Specialist",
-  address: "Vilnius, Lithuania",
+  designation: "Full-Stack Software Engineer",
   img: "/img/hero/profile.png",
-  bio: "Full-Stack Developer and AI Engineering student building scalable web applications and intelligent workflows across healthcare, energy, banking, insurance, and retail. Experienced in React, Node.js, Python, FastAPI, Pydantic, TypeScript, GraphQL, LangChain, LangGraph, RAG, and agentic AI systems.",
+  bio: "Full-stack software engineer with 10+ years of experience building scalable web applications, reliable backend services, and practical AI-powered solutions. Experienced with React, Node.js, TypeScript, Python, FastAPI, and modern cloud technologies.",
   numberOfProject: 15,
   numberofyear: 10,
 };
@@ -85,8 +84,8 @@ export const aboutData = {
   title: "I Build Scalable, High-Performance Web Applications",
   mainImage: "/img/about/1.png",
   text: [
-    "Full-Stack Software Engineer with 10+ years of progressive experience designing and delivering scalable web applications across multinational organisations including Wipro, IBM, Sonata Software, and Theorem Inc. Most recently served as Principal Engineer at Wipro, architecting clinical trial platforms with Micro-Frontend architecture and RAG-powered agentic workflows.",
-    "Proficient in React, Node.js, Python, FastAPI, Pydantic, GraphQL/REST APIs, microservices, Docker, Kubernetes, and CI/CD pipelines, with hands-on experience using LangChain and LangGraph for grounded AI workflows. Proven expertise shipping mission-critical systems including clinical trial platforms, real-time energy management systems, and investor advisory portals. Currently based in Vilnius, Lithuania, pursuing a Master's in Engineering of Artificial Intelligence at VILNIUS TECH (VGTU), and open to Full-Stack or AI Engineering roles.",
+    "Full-stack software engineer with 10+ years of experience designing and delivering scalable web applications and dependable backend services.",
+    "Experienced with React, Node.js, TypeScript, Python, FastAPI, cloud technologies, and practical AI workflows. Focused on clear architecture, reliable delivery, and useful user experiences.",
   ],
 };
 
@@ -111,8 +110,8 @@ export const featuresData = [
   },
   {
     title: "AI Engineering",
-    text: "Advancing into AI Engineering with a Master's at VILNIUS TECH. Building AI services with Python, FastAPI, Pydantic, LangChain, and LangGraph, alongside AI-assisted development using GitHub Copilot, Cursor, and Claude.",
-    metric: "Master's at VILNIUS TECH",
+    text: "Building practical AI services with Python, FastAPI, Pydantic, LangChain, and LangGraph, alongside AI-assisted development using GitHub Copilot, Cursor, and Claude.",
+    metric: "Practical AI systems",
   },
 ];
 
@@ -375,7 +374,6 @@ export const accordionData = [
 
 // ===== Contact =====
 export const contactInfo = {
-  address: "Saulėtekio al.25, LT-10225 Vilnius, Lithuania",
   email: "shashikanth033@gmail.com",
   phone: "+370 60945446",
 };
@@ -487,20 +485,6 @@ export const careerTimeline = [
     tags: ["Laravel", "PHP", "JavaScript", "REST APIs", "Agile Scrum"],
   },
 ];
-
-export const education = {
-  degree: "Master of Engineering in Artificial Intelligence",
-  school: "VILNIUS TECH (VGTU)",
-  location: "Vilnius, Lithuania",
-  period: "Sep 2026 – Present",
-  status: "Currently Pursuing",
-  bachelor: {
-    degree: "Bachelor of Engineering in Computer Science",
-    school: "Visvesvaraya Technological University (VTU)",
-    location: "Karnataka, India",
-    period: "2009 – 2013",
-  },
-};
 
 export const timelineIntro = {
   eyebrow: "Career Journey",
