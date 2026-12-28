@@ -1,13 +1,15 @@
 /* ============================================================
-   Editorial Engineering Profile — Portfolio Stylesheet
-   Uses CSS custom properties from styles/base.css for seamless
-   dark (default) and light themes aligned with ToolNest.
+   Executive Design-Engineer & Principal AI Systems Portfolio
+   Layered obsidian / archival ivory surfaces, specular lighting,
+   interactive architecture blueprint explorer & command palette.
    ============================================================ */
 
 .site {
   position: relative;
   min-height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--ambient-wash);
+  background-repeat: no-repeat;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -15,7 +17,7 @@
   overflow-x: clip;
 }
 
-/* Subtle tactile paper/grain overlay for surface depth */
+/* Tactile micro-grain overlay */
 .site::before {
   content: "";
   position: fixed;
@@ -41,6 +43,12 @@
   margin: 0;
 }
 
+.site h1,
+.site h2,
+.site h3 {
+  font-family: var(--font-display);
+}
+
 .site a {
   color: inherit;
   text-decoration: none;
@@ -51,16 +59,16 @@
   font-style: italic;
   font-weight: 400;
   color: var(--accent);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.008em;
 }
 
 .site section[id] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 86px;
 }
 
 .site a:focus-visible,
 .site button:focus-visible,
-.site summary:focus-visible {
+.site input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -69,11 +77,11 @@
   position: fixed;
   top: -100px;
   left: 20px;
-  z-index: 100;
+  z-index: 120;
   background: var(--accent);
   color: var(--accent-ink) !important;
   padding: 10px 18px;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
 }
@@ -83,158 +91,264 @@
 }
 
 .container {
-  width: min(1200px, calc(100% - 80px));
+  width: min(1240px, calc(100% - 80px));
   margin: 0 auto;
 }
 
-/* ---------- Header ---------- */
+/* Scroll reveal choreography */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Sticky Header + Scroll Progress ---------- */
 
 .header {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 40;
   background: var(--header-bg);
   border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.scrollBar {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  transition: width 0.08s linear;
+  pointer-events: none;
 }
 
 .navInner {
-  width: min(1200px, calc(100% - 80px));
+  width: min(1240px, calc(100% - 80px));
   margin: 0 auto;
-  height: 74px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
 }
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   flex-shrink: 0;
 }
 
-.brandMark {
-  font-size: 20px;
+.brandMonogram {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, var(--surface-hi), var(--surface));
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--card-shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.04em;
   color: var(--ink);
-  line-height: 1;
+  letter-spacing: -0.04em;
 }
 
-.brandMark span {
+.brandMonogram span {
   color: var(--accent);
 }
 
-.brandMeta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
 }
 
-.navControls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.brandName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.brandSub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 26px;
-  font-size: 14px;
-  font-weight: 450;
+  gap: 6px;
 }
 
 .navLink {
   position: relative;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--muted);
-  padding: 6px 0;
-  transition: color 0.18s ease;
+  transition: color 0.18s ease, background-color 0.18s ease;
   white-space: nowrap;
 }
 
-.navLink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.22s ease;
+.navLink:hover {
+  color: var(--ink);
+  background: var(--surface);
 }
 
-.navLink:hover,
 .navLink[aria-current="location"] {
   color: var(--ink);
+  background: var(--surface-hi);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
-.navLink[aria-current="location"]::after,
-.navLink:hover::after {
-  transform: scaleX(1);
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.themeToggle {
+.cmdTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.cmdTrigger:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--surface-hi);
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  line-height: 1.2;
+}
+
+.iconBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--line-strong);
-  background: transparent;
+  background: var(--surface);
   color: var(--ink-soft);
-  margin-left: 8px;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.themeToggle:hover {
-  background: var(--surface-elevated);
+.iconBtn:hover {
+  background: var(--surface-hi);
   color: var(--ink);
-}
-
-.navAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
-  white-space: nowrap;
-}
-
-.navAction:hover {
-  background: var(--surface-elevated);
   border-color: var(--accent);
-  transform: translateY(-1px);
 }
 
 .menuButton {
   display: none;
   align-items: center;
-  gap: 8px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  color: var(--ink);
+  gap: 7px;
   padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 500;
 }
 
-/* ---------- Shared Section Typography ---------- */
+/* ---------- Shared Buttons & Section Headers ---------- */
+
+.btnPrimary,
+.btnSecondary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+.btnPrimary {
+  background: var(--accent);
+  color: var(--accent-ink) !important;
+  border: 1px solid var(--accent);
+  box-shadow: 0 10px 24px -10px rgba(79, 191, 143, 0.45);
+}
+
+.btnPrimary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.btnSecondary {
+  background: linear-gradient(180deg, var(--surface-hi), var(--surface));
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--card-shadow-sm);
+}
+
+.btnSecondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btnGhost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.btnGhost:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 
 .eyebrow {
   display: inline-flex;
@@ -246,24 +360,25 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 18px !important;
+  margin-bottom: 16px !important;
 }
 
-.eyebrowNum {
+.eyebrowIndex {
   color: var(--accent);
+  font-weight: 600;
 }
 
 .sectionHeading {
   font-size: clamp(32px, 3.6vw, 48px);
-  font-weight: 500;
-  letter-spacing: -0.032em;
+  font-weight: 600;
+  letter-spacing: -0.034em;
   line-height: 1.08;
   color: var(--ink);
 }
 
 .sectionHeading em {
   font-size: 1.12em;
-  line-height: 0.96;
+  font-weight: 400;
 }
 
 .sectionHeader {
@@ -271,11 +386,11 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 40px;
-  margin-bottom: 48px;
+  margin-bottom: 44px;
 }
 
 .sectionLead {
-  max-width: 400px;
+  max-width: 430px;
   font-size: 15px;
   line-height: 1.65;
   color: var(--muted);
@@ -286,91 +401,37 @@
 }
 
 .sectionAlt {
-  background: var(--surface-sunken);
+  background: var(--bg-alt);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
-/* ---------- Buttons ---------- */
+/* ---------- Hero + Executive Dossier ---------- */
 
-.btnPrimary,
-.btnSecondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 22px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 550;
-  letter-spacing: -0.005em;
-  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
-  white-space: nowrap;
+.heroWrap {
+  padding: 68px 0 52px;
 }
 
-.btnPrimary {
-  background: var(--accent);
-  color: var(--accent-ink) !important;
-  border: 1px solid var(--accent);
-}
-
-.btnPrimary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  transform: translateY(-2px);
-}
-
-.btnSecondary {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line-strong);
-}
-
-.btnSecondary:hover {
-  background: var(--surface-elevated);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.inlineLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent) !important;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--accent-soft);
-  transition: border-color 0.18s ease, gap 0.18s ease;
-}
-
-.inlineLink:hover {
-  border-color: var(--accent);
-  gap: 12px;
-}
-
-/* ---------- Hero ---------- */
-
-.hero {
+.heroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.78fr);
-  gap: 64px;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.88fr);
+  gap: 56px;
   align-items: center;
-  padding: 76px 0 68px;
 }
 
-.heroRole {
+.heroEyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 22px !important;
+  margin-bottom: 20px !important;
 }
 
 .heroTitle {
-  font-size: clamp(42px, 5.4vw, 72px);
-  font-weight: 500;
+  font-size: clamp(42px, 5.2vw, 70px);
+  font-weight: 650;
   letter-spacing: -0.042em;
   line-height: 1.02;
   color: var(--ink);
@@ -383,83 +444,97 @@
   margin-top: 4px;
 }
 
-.heroDesc {
-  max-width: 560px;
+.heroSummary {
+  max-width: 590px;
   margin-top: 26px !important;
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--muted);
 }
 
-.heroDesc strong {
+.heroSummary strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 550;
 }
 
-.heroActions {
+.heroCtas {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 34px;
 }
 
-.heroLinks {
+.heroQuickMeta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
+  gap: 10px 22px;
   margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
   font-size: 13px;
   color: var(--muted);
 }
 
-.heroLinks a {
+.heroQuickMeta a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   transition: color 0.18s ease;
 }
 
-.heroLinks a:hover {
+.heroQuickMeta a:hover {
   color: var(--accent);
 }
 
-/* Engineer Dossier Card (clean natural circular portrait) */
-
-.dossier {
-  background: var(--surface);
+/* Executive Identity & EU Mobility Dossier */
+.dossierCard {
+  position: relative;
+  background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 28px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
 }
 
-:root[data-theme="light"] .dossier {
-  box-shadow: 0 20px 50px rgba(20, 25, 23, 0.08);
+.dossierCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--gold), transparent);
 }
 
-.dossierTop {
+.dossierHeader {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding-bottom: 24px;
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--line);
 }
 
-.portraitFrame {
-  width: 112px;
-  height: 112px;
+.portraitBezel {
+  width: 104px;
+  height: 104px;
   flex-shrink: 0;
   border-radius: 50%;
-  overflow: hidden;
-  background: var(--surface-elevated);
-  border: 2px solid var(--line-strong);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 4px;
+  background: linear-gradient(145deg, var(--line-strong), transparent);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
 }
 
-.portraitFrame img {
+.portraitInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+
+.portraitInner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -467,129 +542,171 @@
 }
 
 .dossierName {
+  font-family: var(--font-display);
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 650;
   letter-spacing: -0.025em;
   color: var(--ink);
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
-.dossierTitle {
+.dossierRole {
+  margin-top: 5px !important;
   font-size: 13.5px;
-  color: var(--muted);
-  margin-top: 4px !important;
-  line-height: 1.45;
+  color: var(--ink-soft);
 }
 
-.dossierTag {
-  display: inline-block;
-  margin-top: 10px;
+.dossierLoc {
+  margin-top: 8px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.authBanner {
+  margin-top: 18px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.authIcon {
   color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
-.dossierList {
-  display: grid;
-  gap: 0;
-  margin-top: 6px;
+.authText {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 
-.dossierRow {
+.authText strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dossierSpecs {
+  margin-top: 14px;
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
   gap: 14px;
-  padding: 13px 0;
+  padding: 11px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
+  font-size: 13px;
   align-items: baseline;
 }
 
-.dossierRow:last-child {
+.specRow:last-child {
   border-bottom: 0;
-  padding-bottom: 2px;
+  padding-bottom: 0;
 }
 
-.dossierKey {
+.specKey {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
 }
 
-.dossierVal {
+.specVal {
   color: var(--ink-soft);
   line-height: 1.45;
 }
 
-.dossierVal a {
+.specVal a {
   color: var(--accent);
   font-weight: 500;
 }
 
-.dossierVal a:hover {
+.specVal a:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* ---------- Impact Strip ---------- */
+/* ---------- Quantified Key Achievements Cards ---------- */
 
-.metricsStrip {
+.metricsGrid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: 18px;
+  margin-top: 52px;
 }
 
-.metricItem {
-  padding: 32px 28px 32px 0;
-  border-right: 1px solid var(--line);
+.metricCard {
+  background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--card-shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.metricItem + .metricItem {
-  padding-left: 28px;
+.metricCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
 }
 
-.metricItem:last-child {
-  border-right: 0;
-  padding-right: 0;
-}
-
-.metricValue {
-  font-size: clamp(30px, 3.2vw, 42px);
-  font-weight: 500;
+.metricNum {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3vw, 44px);
+  font-weight: 650;
   letter-spacing: -0.04em;
-  line-height: 1.05;
+  line-height: 1;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
-.metricValue span {
+.metricAccent {
   color: var(--accent);
 }
 
-.metricLabel {
-  margin-top: 8px !important;
-  font-size: 13.5px;
+.metricTitle {
+  margin-top: 12px !important;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.metricDetail {
+  margin-top: 7px !important;
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--muted);
-  line-height: 1.45;
 }
 
 /* ---------- Company Wordmark Strip ---------- */
 
-.companyStrip {
+.companyBar {
+  margin-top: 36px;
+  padding: 24px 0 8px;
+  border-top: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  padding: 30px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 24px;
   flex-wrap: wrap;
 }
 
-.companyLabel {
+.companyCaption {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -597,575 +714,855 @@
   color: var(--faint);
 }
 
-.companyNames {
+.companyLogos {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px 38px;
+  gap: 18px 36px;
 }
 
-.companyNames span {
-  font-size: 18px;
+.companyLogos span {
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--muted);
   transition: color 0.18s ease;
 }
 
-.companyNames span:hover {
+.companyLogos span:hover {
   color: var(--ink);
 }
 
-.companyNames .ibm {
+.companyLogos .ibmMark {
   font-family: Georgia, serif;
-  letter-spacing: 0.14em;
-  font-size: 20px;
+  letter-spacing: 0.15em;
+  font-size: 19px;
 }
 
-.companyNames .theorem {
-  font-weight: 400;
-  letter-spacing: 0.01em;
-}
+/* ---------- 01 / Executive Profile & Engineering Pillars ---------- */
 
-/* ---------- 01 / Profile & Pillars ---------- */
-
-.aboutGrid {
+.profileLayout {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 76px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 68px;
   align-items: start;
 }
 
-.aboutNarrative {
-  margin-top: 28px;
+.profileProse {
+  margin-top: 24px;
   display: grid;
   gap: 16px;
-  font-size: 16px;
-  color: var(--muted);
+  font-size: 15.5px;
   line-height: 1.72;
+  color: var(--muted);
 }
 
-.aboutLead {
-  color: var(--ink);
+.profileLead {
   font-size: 19px;
   line-height: 1.55;
   letter-spacing: -0.015em;
+  color: var(--ink);
+  font-weight: 500;
 }
 
-.pillars {
-  border-top: 1px solid var(--line);
-}
-
-.pillar {
+.pillarList {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 18px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 14px;
 }
 
-.pillarIndex {
+.pillarItem {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pillarItem:hover {
+  border-color: var(--line-strong);
+  transform: translateX(3px);
+}
+
+.pillarNum {
   font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 600;
   color: var(--accent);
   padding-top: 3px;
 }
 
-.pillarHead {
+.pillarTop {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-.pillarTitle {
-  font-size: 18px;
-  font-weight: 550;
+.pillarHeading {
+  font-size: 17px;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.pillarMetric {
+.pillarBadge {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--warm);
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
 }
 
-.pillarText {
+.pillarBody {
   margin-top: 8px !important;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.65;
   color: var(--muted);
 }
 
-/* ---------- 02 / Selected Work ---------- */
+/* ---------- 02 / Interactive Flagship System Blueprint Explorer ---------- */
 
-.filterBar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-
-.filterBtn {
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 7px 15px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-}
-
-.filterBtn:hover {
-  color: var(--ink);
-  border-color: var(--ink-soft);
-}
-
-.filterBtnActive {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.filterBtnActive:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: var(--accent-ink);
-}
-
-.workList {
+.systemTabs {
   display: grid;
-  gap: 28px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
-.caseCard {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+.systemTab {
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  color: var(--muted);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.caseCard:hover {
+.systemTab:hover {
+  background: var(--surface-hi);
   border-color: var(--line-strong);
+  color: var(--ink);
 }
 
-.caseDiagram {
-  background: var(--surface-elevated);
-  border-right: 1px solid var(--line);
+.systemTabActive {
+  background: linear-gradient(180deg, var(--surface-hover), var(--surface-hi));
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: var(--card-shadow-sm);
+}
+
+.systemTabTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.systemTabIdx {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.systemTabDomain {
+  color: var(--faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.systemTabTitle {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.blueprintStage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.blueprintLeft {
   padding: 28px;
+  border-right: 1px solid var(--line);
+  background: var(--surface-sunken);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
-  min-width: 0;
 }
 
-.diagramMeta {
+.blueprintBar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+.blueprintLabel {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.diagramMeta strong {
+.blueprintLabel strong {
   color: var(--accent);
-  font-weight: 500;
 }
 
-.archSvg {
+.stepAdvanceBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.stepAdvanceBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.blueprintSvg {
   width: 100%;
   height: auto;
   display: block;
 }
 
-.diagramFootnote {
+.svgNodeGroup {
+  cursor: pointer;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.flowLineActive {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 0.9s linear infinite;
+}
+
+.stageStepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stagePill {
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.stagePill:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.stagePillActive {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.stagePillNum {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--faint);
-  line-height: 1.5;
+  font-size: 10px;
+  color: var(--accent);
+  font-weight: 600;
 }
 
-.caseBody {
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.stagePillName {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.caseMeta {
+.stageInspector {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.inspectorHead {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.inspectorTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.inspectorProto {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.inspectorDetail {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+.blueprintRight {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.caseTopMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.caseDomain {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 12px;
 }
 
-.caseDate {
-  color: var(--muted);
+.caseMetricBadge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
-.caseTitle {
-  font-size: 24px;
-  font-weight: 550;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
+.caseHeading {
+  margin-top: 14px !important;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 650;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.caseRole {
+.caseSubrole {
   margin-top: 6px !important;
   font-size: 13.5px;
   color: var(--ink-soft);
 }
 
-.caseDesc {
+.caseSummary {
   margin-top: 16px !important;
   font-size: 15px;
   line-height: 1.68;
   color: var(--muted);
 }
 
-.tagRow {
+.outcomeList {
+  margin-top: 20px !important;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.outcomeList li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 13.8px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  align-items: baseline;
+}
+
+.outcomeBullet {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.chipRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 20px;
-}
-
-.tag {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
-  background: var(--surface-sunken);
-  padding: 3px 9px;
-  border-radius: 4px;
-}
-
-.caseDetails {
-  margin-top: auto;
+  gap: 7px;
+  margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
 
-.caseDetailsWrapper {
-  margin-top: 22px;
-  padding-top: 0;
+.chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
 }
 
-.caseDetails summary {
+/* ---------- 03 / ToolNest Live Ecosystem ---------- */
+
+.toolnestHeaderGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+
+.toolnestCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.toolCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.toolCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.toolCardTop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  list-style: none;
-  cursor: pointer;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink);
-  transition: color 0.16s ease;
-}
-
-.caseDetails summary::-webkit-details-marker {
-  display: none;
-}
-
-.caseDetails summary:hover {
-  color: var(--accent);
-}
-
-.plusIcon {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  color: var(--accent);
-  line-height: 1;
-  transition: transform 0.2s ease;
-}
-
-.caseDetails[open] .plusIcon {
-  transform: rotate(45deg);
-}
-
-.caseHighlights {
-  margin-top: 14px !important;
-  padding-left: 18px;
-  display: grid;
-  gap: 8px;
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-.ndaNote {
-  margin-top: 12px !important;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--faint);
-}
-
-/* ---------- 03 / ToolNest Public Build ---------- */
-
-.toolnestWrap {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 56px;
-  align-items: start;
-}
-
-.toolnestCopy p {
-  margin-top: 20px;
-  font-size: 15.5px;
-  line-height: 1.7;
-  color: var(--muted);
-  max-width: 440px;
-}
-
-.toolnestStats {
-  margin-top: 26px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  gap: 32px;
-  flex-wrap: wrap;
-}
-
-.toolnestStats strong {
-  display: block;
-  font-size: 24px;
-  font-weight: 550;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.toolnestStats span {
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.toolnestActions {
-  margin-top: 28px;
-  display: flex;
-  flex-wrap: wrap;
   gap: 12px;
+  margin-bottom: 16px;
 }
 
-.toolnestList {
-  border-top: 1px solid var(--line);
-}
-
-.toolnestRow {
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr) auto;
-  gap: 18px;
-  align-items: start;
-  padding: 24px 12px;
-  border-bottom: 1px solid var(--line);
-  border-radius: 6px;
-  transition: background-color 0.18s ease, padding-left 0.18s ease;
-}
-
-.toolnestRow:hover {
-  background: var(--surface);
-  padding-left: 18px;
-}
-
-.toolnestCode {
+.toolCode {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  padding-top: 4px;
-}
-
-.toolnestRow h3 {
-  font-size: 18px;
-  font-weight: 550;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-.toolnestRow p {
-  margin-top: 6px !important;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.toolnestArrow {
-  color: var(--muted);
-  transition: transform 0.18s ease, color 0.18s ease;
-  padding-top: 2px;
-}
-
-.toolnestRow:hover .toolnestArrow {
-  color: var(--accent);
-  transform: translate(3px, -3px);
-}
-
-/* ---------- 04 / Career Journey ---------- */
-
-.careerLayout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: 72px;
-  align-items: start;
-}
-
-.careerAside p {
-  margin-top: 20px;
-  font-size: 15.5px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-
-.resumeCard {
-  margin-top: 32px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface);
-}
-
-.resumeCard span {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--accent);
 }
 
-.resumeCard p {
-  margin: 10px 0 18px !important;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.ledger {
-  border-top: 1px solid var(--line);
-}
-
-.ledgerRow {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  gap: 28px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.ledgerDate {
+.toolBadge {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
-  padding-top: 3px;
-  line-height: 1.5;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-sunken);
 }
 
-.ledgerRole {
+.toolCard h3 {
   font-size: 20px;
-  font-weight: 550;
-  letter-spacing: -0.02em;
+  font-weight: 650;
+  letter-spacing: -0.022em;
   color: var(--ink);
-  line-height: 1.25;
+  line-height: 1.28;
 }
 
-.ledgerCompany {
-  margin-top: 4px !important;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.ledgerDesc {
+.toolCard p {
   margin-top: 10px !important;
   font-size: 14.5px;
   line-height: 1.65;
   color: var(--muted);
 }
 
-.ledgerTags {
+.toolCardFooter {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolMiniTags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.toolMiniTags span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  background: var(--surface-sunken);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.toolLaunch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  transition: transform 0.18s ease;
+}
+
+.toolCard:hover .toolLaunch {
+  transform: translate(3px, -2px);
+}
+
+/* ---------- 04 / Career Ledger + Education & EU Work Auth ---------- */
+
+.experienceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 64px;
+  align-items: start;
+}
+
+.credStack {
+  display: grid;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.credPanel {
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow-sm);
+}
+
+.credEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.eduList {
+  display: grid;
+  gap: 16px;
   margin-top: 14px;
 }
 
-/* ---------- 05 / Technical Stack ---------- */
-
-.stackGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 36px;
-  border-top: 1px solid var(--line);
-}
-
-.stackGroup {
-  padding: 28px 0;
+.eduItem {
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
-  transition: opacity 0.2s ease;
 }
 
-.stackGroupDim {
-  opacity: 0.35;
+.eduItem:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
-.stackNum {
+.eduTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-}
-
-.stackTitle {
-  font-size: 18px;
-  font-weight: 550;
-  letter-spacing: -0.015em;
-  margin: 10px 0 12px !important;
-  color: var(--ink);
-}
-
-.stackItems {
-  font-size: 14.5px;
-  line-height: 1.85;
   color: var(--muted);
 }
 
-/* ---------- 06 / Contact ---------- */
-
-.contactSection {
-  padding: 100px 0 88px;
+.eduStatus {
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
-.contactGrid {
+.eduDegree {
+  margin-top: 6px !important;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.eduSchool {
+  margin-top: 4px !important;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.langGrid {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.langChip {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.langChip span {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.timelineList {
+  border-top: 1px solid var(--line);
+}
+
+.timelineRow {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 56px;
-  align-items: end;
+  grid-template-columns: 156px minmax(0, 1fr);
+  gap: 28px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.timelineMeta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.timelineLoc {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.timelineRoleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timelineRole {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.timelineHighlight {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.timelineCompany {
+  margin-top: 4px !important;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--accent);
+}
+
+.timelineDesc {
+  margin-top: 11px !important;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.timelineTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+/* ---------- 05 / Technical Capabilities Matrix ---------- */
+
+.filterPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filterPill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.filterPill:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+.filterPillActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.filterPillActive:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-ink);
+}
+
+.matrixGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.matrixCard {
+  padding: 24px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow-sm);
+  transition: opacity 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.matrixCard:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.matrixCardDim {
+  opacity: 0.32;
+}
+
+.matrixIdx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.matrixTitle {
+  margin: 8px 0 14px !important;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.skillChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.skillChip {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.matrixCard:hover .skillChip {
+  border-color: var(--line-strong);
+}
+
+/* ---------- 06 / Executive Contact & Hiring Hub ---------- */
+
+.contactWrap {
+  padding: 96px 0 88px;
+}
+
+.contactBox {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  padding: 44px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface-hi) 0%, var(--surface) 100%);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--card-shadow);
+  align-items: center;
 }
 
 .contactHeading {
-  font-size: clamp(38px, 5vw, 68px);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-  line-height: 1.03;
+  font-size: clamp(34px, 4.4vw, 58px);
+  font-weight: 650;
+  letter-spacing: -0.038em;
+  line-height: 1.05;
   color: var(--ink);
 }
 
@@ -1173,88 +1570,93 @@
   font-size: 1.12em;
 }
 
-.contactSub {
-  margin-top: 22px !important;
-  max-width: 480px;
-  font-size: 16px;
-  line-height: 1.65;
+.contactLead {
+  margin-top: 18px !important;
+  max-width: 500px;
+  font-size: 15.5px;
+  line-height: 1.68;
   color: var(--muted);
 }
 
-.contactPanel {
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 12px;
-  padding: 26px;
+.hiringFacts {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.contactEmailLabel {
+.hiringFact {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.contactChannels {
+  padding: 26px;
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+}
+
+.channelLabel {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--faint);
 }
 
-.contactEmailValue {
+.channelEmail {
   display: block;
-  margin-top: 8px;
+  margin-top: 6px;
+  font-family: var(--font-display);
   font-size: 19px;
-  font-weight: 550;
+  font-weight: 650;
   letter-spacing: -0.02em;
   color: var(--ink);
   overflow-wrap: anywhere;
   transition: color 0.18s ease;
 }
 
-.contactEmailValue:hover {
+.channelEmail:hover {
   color: var(--accent);
 }
 
-.contactActions {
+.channelPhone {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.channelPhone:hover {
+  color: var(--accent);
+}
+
+.channelBtns {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 20px;
 }
 
-.copyBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 6px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface-elevated);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
-}
-
-.copyBtn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.copyBtnDone {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.contactSocials {
+.channelLinks {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   gap: 18px;
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
   font-size: 13.5px;
   color: var(--muted);
 }
 
-.contactSocials a:hover {
+.channelLinks a:hover {
   color: var(--accent);
 }
 
@@ -1278,189 +1680,289 @@
   color: var(--muted);
 }
 
-.footerLinks {
+.footerNav {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
   gap: 22px;
   font-size: 13px;
   color: var(--muted);
 }
 
-.footerLinks a:hover {
+.footerNav a:hover {
   color: var(--accent);
 }
 
-/* ---------- Responsive ---------- */
+/* ---------- ⌘K Command Palette Modal ---------- */
 
-@media (max-width: 1060px) {
+.cmdOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--backdrop-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: grid;
+  place-items: start center;
+  padding: 11vh 20px 20px;
+}
+
+.cmdDialog {
+  width: min(560px, 100%);
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.cmdSearchRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmdSearchInput {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-size: 15px;
+  outline: none;
+}
+
+.cmdSearchInput::placeholder {
+  color: var(--faint);
+}
+
+.cmdList {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.cmdEmpty {
+  padding: 26px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.cmdItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-soft);
+  text-align: left;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.cmdItem:hover,
+.cmdItemActive {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.cmdItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.cmdItemGroup {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  min-width: 64px;
+}
+
+.cmdItemLabel {
+  font-size: 13.8px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmdItemHint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--faint);
+  flex-shrink: 0;
+}
+
+.cmdFooter {
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-sunken);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--faint);
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+
+@media (max-width: 1120px) {
   .container,
   .navInner {
     width: calc(100% - 48px);
   }
-  .brandMeta {
+  .brandSub {
     display: none;
   }
-  .hero {
-    gap: 40px;
-    padding: 56px 0 52px;
+  .systemTabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .aboutGrid,
-  .careerLayout,
-  .toolnestWrap,
-  .contactGrid {
-    gap: 44px;
-  }
-  .caseCard {
+  .blueprintStage {
     grid-template-columns: 1fr;
   }
-  .caseDiagram {
+  .blueprintLeft {
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
+  .metricsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .matrixGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 920px) {
   .menuButton {
     display: inline-flex;
   }
   .nav {
     display: none;
     position: absolute;
-    top: 74px;
+    top: 72px;
     left: 0;
     right: 0;
     background: var(--bg);
     border-bottom: 1px solid var(--line-strong);
-    padding: 18px 24px 24px;
+    padding: 16px 24px 22px;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    max-height: calc(100dvh - 74px);
-    overflow-y: auto;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
   }
   .navOpen {
     display: flex;
   }
   .navLink {
-    padding: 11px 0;
-    border-bottom: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 11px 12px;
   }
-  .navLink::after {
+  .cmdTrigger span:not(.kbd) {
     display: none;
   }
-  .navAction {
-    margin-top: 12px;
-    justify-content: center;
-  }
-  .themeToggle {
-    margin-left: 0;
-  }
-  .hero {
+  .heroGrid,
+  .profileLayout,
+  .experienceGrid,
+  .contactBox,
+  .toolnestHeaderGrid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 36px;
   }
-  .dossier {
-    max-width: 520px;
+  .toolnestCards {
+    grid-template-columns: 1fr;
   }
-  .metricsStrip {
+  .systemTabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .metricItem {
-    padding: 24px 20px;
-    border-right: 0;
-  }
-  .metricItem:nth-child(odd) {
-    padding-left: 0;
-    border-right: 1px solid var(--line);
-  }
-  .metricItem:nth-child(1),
-  .metricItem:nth-child(2) {
-    border-bottom: 1px solid var(--line);
-  }
-  .aboutGrid,
-  .toolnestWrap,
-  .careerLayout,
-  .contactGrid {
-    grid-template-columns: 1fr;
   }
   .sectionHeader {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 36px;
+    gap: 14px;
   }
-  .stackGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .ledgerRow {
+  .timelineRow {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 8px;
   }
   .section {
     padding: 72px 0;
   }
+  .contactBox {
+    padding: 30px;
+  }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 580px) {
   .container,
   .navInner {
-    width: calc(100% - 36px);
+    width: calc(100% - 32px);
   }
-  .hero {
-    padding: 44px 0 40px;
+  .navInner {
+    gap: 10px;
+  }
+  .navActions {
+    gap: 6px;
+  }
+  .navActions > a.iconBtn {
+    display: none;
+  }
+  .cmdTrigger {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .cmdTrigger .kbd {
+    display: none;
+  }
+  .brandName {
+    font-size: 14px;
+  }
+  .heroWrap {
+    padding: 40px 0 36px;
   }
   .heroTitle {
     font-size: 38px;
   }
-  .heroDesc {
-    font-size: 15.5px;
-  }
-  .dossier {
-    padding: 22px;
-  }
-  .dossierTop {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  .portraitFrame {
-    width: 96px;
-    height: 96px;
-  }
-  .dossierRow {
-    grid-template-columns: 84px minmax(0, 1fr);
-    font-size: 13px;
-  }
-  .metricsStrip {
-    grid-template-columns: 1fr;
-  }
-  .metricItem,
-  .metricItem:nth-child(odd) {
-    padding: 20px 0;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .metricItem:last-child {
-    border-bottom: 0;
-  }
-  .stackGrid {
-    grid-template-columns: 1fr;
-  }
-  .caseDiagram,
-  .caseBody {
-    padding: 22px;
-  }
-  .toolnestRow {
-    grid-template-columns: 44px minmax(0, 1fr) auto;
-    gap: 12px;
-    padding: 20px 4px;
-  }
-  .btnPrimary,
-  .btnSecondary {
+  .heroCtas > a,
+  .heroCtas > button {
     width: 100%;
   }
-  .contactSection {
-    padding: 72px 0 60px;
+  .dossierCard {
+    padding: 22px;
+  }
+  .dossierHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .specRow {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .metricsGrid,
+  .matrixGrid,
+  .systemTabs {
+    grid-template-columns: 1fr;
+  }
+  .stageStepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blueprintLeft,
+  .blueprintRight {
+    padding: 20px;
+  }
+  .contactBox {
+    padding: 22px;
+  }
+  .channelBtns > a,
+  .channelBtns > button {
+    width: 100%;
   }
 }
