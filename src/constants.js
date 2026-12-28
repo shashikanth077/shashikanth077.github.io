@@ -1,12 +1,21 @@
-// ===== Site Config =====
+// ===== Site & Executive Profile Config =====
 export const siteConfig = {
   fullName: "Shashikanth Hosur Ramegowda",
   shortName: "Shashikanth H R",
-  pageTitle: "Shashikanth H R — Full-Stack Software Engineer",
+  role: "Senior Full-Stack & AI Engineer",
+  headlineTag: "React · Node.js · GenAI & Multi-Agent Systems · Cloud",
+  pageTitle:
+    "Shashikanth H R — Senior Full-Stack & AI Engineer | React, Node.js, LangGraph, RAG & Cloud",
   cvFile: "/Shashikanth_Hosur_Ramegowda.pdf",
   siteUrl: "https://shashikant-hr.me",
+  location: "Vilnius, Lithuania",
+  workAuthShort: "Lithuanian TRP · No Visa Sponsorship Needed",
+  workAuthFull:
+    "Based in Vilnius, Lithuania with a valid Temporary Residence Permit (TRP) and full-time work authorization without visa sponsorship. Available immediately.",
+  availability: "Immediate · Onsite (Vilnius), Hybrid or Remote",
+  experienceYears: "9+",
   description:
-    "Full-stack software engineer with 10+ years of experience building scalable web applications and practical AI systems. Experienced in React, Node.js, TypeScript, Python, FastAPI, and modern cloud technologies.",
+    "Senior Full-Stack & AI Engineer with 9+ years of experience building scalable enterprise applications and production GenAI systems across healthcare, energy, banking, insurance, and retail. Expert in React, TypeScript, Node.js, Python, FastAPI, Hybrid RAG, LangGraph, MCP, Qdrant, and AWS/Kubernetes. Based in Vilnius, Lithuania with full work authorization.",
   ogImage: "/img/hero/portrait-clean.png",
   socialLinks: {
     linkedin: "https://www.linkedin.com/in/shashikanth-hr/",
@@ -14,192 +23,437 @@ export const siteConfig = {
   },
 };
 
-// ===== Profile Metadata (used by SEO schema) =====
 export const homeData = {
-  designation: "Full-Stack Software Engineer",
-  bio: "Full-stack software engineer with 10+ years of experience building scalable web applications, reliable backend services, and practical AI-powered solutions. Experienced with React, Node.js, TypeScript, Python, FastAPI, and modern cloud technologies.",
+  designation: "Senior Full-Stack & AI Engineer",
+  bio: siteConfig.description,
 };
 
-// ===== Contact =====
 export const contactInfo = {
   email: "shashikanth033@gmail.com",
+  phone: "+370 60945446",
+  phoneHref: "tel:+37060945446",
+  location: "Vilnius, Lithuania (EU)",
 };
 
-// ===== Impact Metrics (Profile strip) =====
+// ===== Quantified Key Achievements =====
 export const impactMetrics = [
-  { value: "10", suffix: "+", label: "Years building & shipping production software" },
-  { value: "5", suffix: "", label: "Enterprise domains: healthcare, energy, banking, insurance & retail" },
-  { value: "30", suffix: "%", label: "Faster delivery via AI-assisted engineering workflows" },
-  { value: "55", suffix: "+", label: "Open browser utilities & 20 interactive labs on ToolNest" },
+  {
+    value: "80",
+    prefix: "~",
+    suffix: "%",
+    title: "Lower Translation Spend",
+    detail:
+      "Replaced 4 legacy TMS platforms across 25+ microservices with a LangGraph, MCP & COMET consensus evaluation pipeline.",
+  },
+  {
+    value: "40",
+    prefix: "",
+    suffix: "%",
+    title: "Fewer Release Defects",
+    detail:
+      "Hardened CI/CD delivery across GitHub Actions, GitLab, Docker & Kubernetes with automated smoke and boundary validation.",
+  },
+  {
+    value: "30",
+    prefix: "",
+    suffix: "%",
+    title: "Efficiency & Throughput Gain",
+    detail:
+      "Accelerated delivery via Micro-Frontend team decoupling, backend API tuning, and AI-assisted engineering workflows.",
+  },
+  {
+    value: "15",
+    prefix: "",
+    suffix: "+",
+    title: "Enterprise Systems Shipped",
+    detail:
+      "9+ years delivering production software across Healthcare, Energy, Banking, Insurance & Retail while mentoring 5+ engineers.",
+  },
 ];
 
-// ===== Engineering Pillars =====
+// ===== Core Engineering Capabilities =====
 export const engineeringPillars = [
   {
     index: "01",
-    title: "Full-Stack Architecture",
-    metric: "Micro-FE & Microservices",
-    text: "End-to-end delivery across React, Redux Toolkit, TypeScript, Node.js, GraphQL, REST, PostgreSQL, MySQL, and MongoDB — designed for parallel teams and long-term maintainability.",
+    title: "Agentic AI, Hybrid RAG & LLM Evaluation",
+    badge: "LangGraph · MCP · Qdrant",
+    text: "Production Python AI services on FastAPI and Pydantic — combining dense + keyword Qdrant retrieval, multi-agent LangGraph orchestration, Model Context Protocol (MCP) tools, COMET consensus scoring, and PII/prompt-injection guardrails.",
   },
   {
     index: "02",
-    title: "Practical AI & RAG",
-    metric: "FastAPI · LangGraph",
-    text: "Typed Python AI services with FastAPI, Pydantic, LangChain, and LangGraph — focused on grounded retrieval, explicit state orchestration, and human-in-the-loop reliability.",
+    title: "Scalable Frontend & Micro-Frontend Architecture",
+    badge: "React · TypeScript · Redux",
+    text: "High-density operational interfaces and independently deployable Micro-Frontends built with React, TypeScript, Redux Toolkit, Redux-Saga, and Module Federation — enabling parallel multi-team releases without UI regressions.",
   },
   {
     index: "03",
-    title: "Cloud & Delivery Discipline",
-    metric: "AWS · K8s · CI/CD",
-    text: "Containerised deployments with Docker and Kubernetes, cloud workflows across AWS and Azure, and automated smoke testing that keeps releases predictable.",
+    title: "Event-Driven Backends & Real-Time Data",
+    badge: "Node.js · GraphQL · Kafka",
+    text: "Resilient microservices and API gateways using Node.js, Express, GraphQL, Apache Kafka, KSQL, RabbitMQ, PostgreSQL, MongoDB, Redis, and Elasticsearch for real-time streaming and transactional workloads.",
   },
   {
     index: "04",
-    title: "Technical Leadership",
-    metric: "5+ engineers mentored",
-    text: "Architecture reviews, sprint planning, stakeholder alignment, and mentoring engineers to raise code quality and accelerate team throughput.",
+    title: "Cloud Infrastructure, CI/CD & Technical Leadership",
+    badge: "AWS · K8s · Terraform",
+    text: "Containerized deployments on AWS and Azure with Docker, Kubernetes, Terraform, and Datadog/Grafana observability — paired with hands-on mentoring, architecture reviews, and predictable Agile sprint execution.",
   },
 ];
 
-// ===== Selected Enterprise Work =====
-export const portfolioData = [
+// ===== Flagship Case Studies + Interactive 4-Stage Architecture Blueprints =====
+export const flagshipSystems = [
   {
-    category: "Healthcare IT",
-    client: "Wipro (formerly Harman Connected Services)",
+    id: "translation-agent",
+    index: "01",
+    category: "GenAI & Multi-Agent Systems",
+    filterGroup: "ai",
+    client: "Wipro (formerly HARMAN Connected Services)",
     date: "2024 – 2026",
-    title: "Clinical Trial Business Rules Engine",
     role: "Principal Engineer",
+    title: "Multi-Agent Translation & LLM Quality Platform",
+    metricBadge: "~80% Cost Reduction · 25+ Microservices",
+    summary:
+      "Architected an enterprise NMT + LLM translation and evaluation platform on LangGraph and LangSmith with MCP tool integration — consolidating and replacing four legacy TMS systems across 25+ microservices.",
+    highlights: [
+      "Replaced 4 legacy Translation Management Systems across 25+ distributed microservices via standardized MCP tool interfaces",
+      "Orchestrated stateful multi-agent NMT + LLM workflows using LangGraph with full trace observability in LangSmith",
+      "Engineered multimodel consensus scoring (COMET, semantic accuracy, fluency) for automated LLM output evaluation",
+      "Delivered ~80% reduction in enterprise translation costs while improving consistency and turnaround speed",
+    ],
     tech: [
-      "React",
-      "Redux Toolkit",
-      "Node.js",
-      "MongoDB",
-      "Micro-Frontend",
-      "RAG",
-      "LangChain",
+      "Python",
       "LangGraph",
-      "Agentic AI",
+      "LangSmith",
+      "MCP",
+      "OpenAI / Claude",
+      "COMET Eval",
+      "FastAPI",
+      "Microservices",
+    ],
+    flowSteps: [
+      {
+        step: "01",
+        node: "MCP Gateway",
+        sub: "25+ Microservices",
+        protocol: "MCP Tool Calls · Typed Schemas",
+        detail:
+          "Unified localization requests from 25+ product microservices through Model Context Protocol (MCP) adapters, retiring 4 siloed legacy TMS integrations.",
+      },
+      {
+        step: "02",
+        node: "LangGraph Agents",
+        sub: "NMT + LLM Routing",
+        protocol: "Stateful Graph · Context & Glossary",
+        detail:
+          "Coordinated multi-agent workflows combining domain glossary injection, neural machine translation, and LLM refinement with deterministic retry edges.",
+      },
+      {
+        step: "03",
+        node: "Consensus Judge",
+        sub: "COMET + Fluency",
+        protocol: "Multimodel Scoring Rubric",
+        detail:
+          "Evaluated outputs across multiple models using COMET scores, semantic fidelity, and fluency checks to auto-certify high-confidence translations.",
+      },
+      {
+        step: "04",
+        node: "LangSmith Ops",
+        sub: "~80% Lower Cost",
+        protocol: "Trace Telemetry · Cost Governance",
+        detail:
+          "Monitored token spend, latency percentiles, and evaluation drift in LangSmith — driving ~80% cost savings across enterprise localization pipelines.",
+      },
+    ],
+  },
+  {
+    id: "clinical-rag",
+    index: "02",
+    category: "Healthcare AI & Hybrid RAG",
+    filterGroup: "ai",
+    client: "Wipro (formerly HARMAN Connected Services)",
+    date: "2024 – 2026",
+    role: "Principal Engineer",
+    title: "Agentic Clinical Trial Protocol RAG Assistant",
+    metricBadge: "Hybrid Qdrant Search · Safety Guardrails",
+    summary:
+      "Built a Python agentic RAG assistant for clinical trial protocol libraries using FastAPI, OpenAI embeddings, and Qdrant — returning section-grounded, citation-backed answers protected by healthcare LLM guardrails.",
+    highlights: [
+      "Engineered chunked PDF ingestion preserving protocol hierarchy for precise section-level clinical retrieval",
+      "Combined dense OpenAI vector embeddings with lexical keyword search in Qdrant for high-recall hybrid retrieval",
+      "Enforced PII detection, jailbreak defense, and prompt-injection guardrails directly at the LLM call boundary",
+      "Reduced manual protocol searches while preserving mandatory human-in-the-loop review for all clinical decisions",
+    ],
+    tech: [
       "Python",
       "FastAPI",
       "Pydantic",
-      "Docker",
-      "Kubernetes",
+      "Qdrant",
+      "OpenAI Embeddings",
+      "Hybrid RAG",
+      "LLM Guardrails",
+      "React",
     ],
-    description: [
-      "Architected a full-stack clinical trial business rules engine using React, Redux Toolkit, Node.js, and MongoDB, improving data accuracy for healthcare IT operations.",
-      "Extended the clinical trial platform with Python-based retrieval-augmented generation using FastAPI, Pydantic, LangChain, and LangGraph, connecting domain knowledge to agentic workflows for grounded search, reasoning, and business-rule assistance. Enabled parallel deployments across 3 independent teams through a Micro-Frontend architecture and drove CI/CD with GitLab, Docker, and Kubernetes.",
-    ],
-    highlights: [
-      "Reduced development time by 30% using AI-assisted tooling (Cursor, Claude, Copilot)",
-      "Applied RAG with LangChain and LangGraph to support grounded clinical workflows",
-      "Built typed Python AI APIs with FastAPI and Pydantic validation",
-      "Designed agentic AI flows with explicit state and controlled tool orchestration",
-      "Enabled parallel deployments across 3 independent teams via Micro-Frontend",
-      "Drove reliable CI/CD pipelines with GitLab, Docker & Kubernetes",
-      "Mentored developers through code reviews, sprint planning, and technical design",
+    flowSteps: [
+      {
+        step: "01",
+        node: "PDF Ingestion",
+        sub: "Section-Aware Chunks",
+        protocol: "Structured Clinical Parser",
+        detail:
+          "Ingested lengthy clinical trial protocols into section-aligned chunks tagged with study phase, eligibility criteria, and page provenance.",
+      },
+      {
+        step: "02",
+        node: "Hybrid Qdrant",
+        sub: "Dense + Keyword",
+        protocol: "OpenAI Embeddings + Lexical Match",
+        detail:
+          "Fused semantic vector similarity with exact keyword matching in Qdrant so medical codes, dosages, and protocol clauses resolve accurately.",
+      },
+      {
+        step: "03",
+        node: "Guardrail Shield",
+        sub: "PII & Injection Filter",
+        protocol: "FastAPI · Pydantic Policy Layer",
+        detail:
+          "Intercepted prompts and completions at the LLM boundary to redact PII, block prompt-injection attempts, and enforce source-only grounding.",
+      },
+      {
+        step: "04",
+        node: "Cited Review UI",
+        sub: "Human-in-the-Loop",
+        protocol: "Traceable Section Citations",
+        detail:
+          "Delivered inline protocol citations for rapid verification, cutting manual lookup effort while keeping clinicians in full control.",
+      },
     ],
   },
   {
-    category: "Enterprise Applications",
-    client: "IBM India Private Limited",
-    date: "2021 – 2024",
-    title: "Vendor Enquiry Portal",
-    role: "Senior System Analyst",
-    tech: ["PHP", "CodeIgniter", "MySQL", "JavaScript", "REST APIs"],
-    description: [
-      "Built and enhanced an IBM vendor enquiry portal using PHP, CodeIgniter, MySQL, JavaScript, and REST APIs, giving business users a reliable workflow for vendor enquiries and responses.",
-      "Improved maintainability by structuring reusable CodeIgniter modules, validating enquiry data at the application boundary, and optimising MySQL-backed workflows for day-to-day enterprise operations.",
-    ],
+    id: "clinical-platform",
+    index: "03",
+    category: "Healthcare Enterprise Platform",
+    filterGroup: "enterprise",
+    client: "Wipro (formerly HARMAN Connected Services)",
+    date: "2024 – 2026",
+    role: "Principal Engineer",
+    title: "Clinical Trial Rules Engine & Micro-Frontend Platform",
+    metricBadge: "Parallel Multi-Team Delivery · RabbitMQ",
+    summary:
+      "Architected a full-stack clinical trial platform on React, Redux Toolkit, Redux-Saga, Node.js, RabbitMQ, and MongoDB — leading a Micro-Frontend architecture that unlocked independent deployments across parallel teams.",
     highlights: [
-      "Delivered a PHP and CodeIgniter portal for vendor enquiry management",
-      "Designed MySQL-backed enquiry and response workflows",
-      "Improved maintainability through reusable application modules",
-      "Supported enterprise users with reliable REST-integrated workflows",
+      "Designed Micro-Frontend shell and module boundaries enabling parallel development and independent team releases",
+      "Directed event-driven Node.js microservices integrated with RabbitMQ for asynchronous clinical data processing",
+      "Built complex clinical business-rule validation workflows across React frontends, Express APIs, and MongoDB",
+      "Mentored engineers through architecture reviews, sprint planning, and GitLab / Docker / Kubernetes CI/CD",
     ],
-  },
-  {
-    category: "Energy, Banking & Insurance",
-    client: "IBM India Private Limited",
-    date: "2021 – 2024",
-    title: "Enterprise Platforms — Energy, Banking & Insurance",
-    role: "Senior System Analyst",
     tech: [
       "React",
       "Redux Toolkit",
+      "Redux-Saga",
+      "Micro-Frontends",
       "Node.js",
-      "GraphQL",
-      "TypeScript",
-      "Kafka",
-      "Microservices",
-      "MySQL",
+      "RabbitMQ",
+      "MongoDB",
+      "Kubernetes",
     ],
-    description: [
-      "Developed the Open Balancing Platform (React, Redux Toolkit, Node.js, GraphQL, TypeScript) enabling real-time energy demand-supply balancing across energy grids.",
-      "Built the IFRS 17 Data Platform (React, Node.js, TypeScript, Kafka, Microservices) delivering real-time data streaming and scalable insurance data processing. Delivered the Investor Advisory Portal (React, Node.js, Express.js, MySQL) providing portfolio management dashboards for a banking client.",
-    ],
-    highlights: [
-      "3 major platforms: energy grid balancing, insurance data, investment advisory",
-      "Real-time streaming with Kafka and Microservices architecture",
-      "Built with React, Node.js, GraphQL, TypeScript, and MySQL",
-      "Mentored 5 developers through Agile ceremonies and code reviews",
+    flowSteps: [
+      {
+        step: "01",
+        node: "Micro-Frontends",
+        sub: "Parallel Team Apps",
+        protocol: "React · Redux Toolkit / Saga",
+        detail:
+          "Split domain workspaces into independently deployed micro-frontends so multiple squads could ship clinical features without release bottlenecks.",
+      },
+      {
+        step: "02",
+        node: "Rules Engine API",
+        sub: "Node.js · Express",
+        protocol: "REST · Schema Validation",
+        detail:
+          "Executed complex clinical study validation rules and cross-field checks with deterministic error reporting and audit trails.",
+      },
+      {
+        step: "03",
+        node: "RabbitMQ Bus",
+        sub: "Async Event Queue",
+        protocol: "AMQP · Durable Workers",
+        detail:
+          "Offloaded batch clinical data ingestion, downstream notifications, and rule recalculations onto resilient RabbitMQ consumers.",
+      },
+      {
+        step: "04",
+        node: "MongoDB & K8s",
+        sub: "Clinical Data & CI/CD",
+        protocol: "Docker · Kubernetes · GitLab",
+        detail:
+          "Stored flexible study documents in MongoDB with automated container builds, health probes, and zero-downtime Kubernetes rollouts.",
+      },
     ],
   },
   {
-    category: "Retail & E-Commerce",
+    id: "ibm-enterprise",
+    index: "04",
+    category: "Energy, Banking & Insurance",
+    filterGroup: "finance",
+    client: "IBM India Private Limited",
+    date: "2021 – 2024",
+    role: "Senior System Analyst",
+    title: "National Grid Balancing, IFRS 17 & Wealth Platforms",
+    metricBadge: "3 Regulated Platforms · Real-Time Kafka",
+    summary:
+      "Delivered three mission-critical systems at IBM: the Open Balancing Platform for National Grid, an IFRS 17 real-time insurance data streaming platform, and an Investor Advisory banking portal on AWS.",
+    highlights: [
+      "Open Balancing Platform (National Grid): real-time energy demand–supply balancing using React, TypeScript, Node.js, GraphQL & Amazon S3",
+      "IFRS 17 Data Platform: high-throughput insurance event streaming with React, TypeScript, Node.js, Apache Kafka & KSQL microservices",
+      "Investor Advisory Portal: portfolio management workflows and interactive banking dashboards with React, Material UI, Express & PostgreSQL",
+      "Provisioned and validated AWS environments using Docker, Kubernetes, Terraform & GitHub workflows; mentored 5+ developers",
+    ],
+    tech: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "GraphQL",
+      "Apache Kafka",
+      "KSQL",
+      "PostgreSQL",
+      "AWS / Terraform",
+    ],
+    flowSteps: [
+      {
+        step: "01",
+        node: "Operator UIs",
+        sub: "Grid & Finance Apps",
+        protocol: "React · TypeScript · Redux",
+        detail:
+          "Engineered responsive telemetry views for National Grid balancing operators, IFRS 17 actuaries, and banking wealth advisors.",
+      },
+      {
+        step: "02",
+        node: "GraphQL & REST",
+        sub: "Node.js Gateways",
+        protocol: "Typed Schemas · Auth Policies",
+        detail:
+          "Aggregated live operational series, portfolio positions, and compliance reports behind low-latency GraphQL and REST services.",
+      },
+      {
+        step: "03",
+        node: "Kafka & KSQL",
+        sub: "Streaming Pipeline",
+        protocol: "Event-Driven Microservices",
+        detail:
+          "Processed continuous insurance accounting streams and grid balancing events in real time via Apache Kafka topics and KSQL.",
+      },
+      {
+        step: "04",
+        node: "AWS & Terraform",
+        sub: "Postgres · S3 · K8s",
+        protocol: "IaC · Automated Workflows",
+        detail:
+          "Persisted records in PostgreSQL and Amazon S3 on AWS clusters managed with Terraform, Docker, Kubernetes, and GitHub CI.",
+      },
+    ],
+  },
+  {
+    id: "sonata-commerce",
+    index: "05",
+    category: "Retail & Serverless Commerce",
+    filterGroup: "commerce",
     client: "Sonata Software Limited",
     date: "2019 – 2021",
-    title: "MFL Booking E-Commerce Platform",
     role: "Senior System Analyst",
+    title: "MFL Booking Engine & Serverless GraphQL Platform",
+    metricBadge: "40% Fewer Deploy Defects · AWS Serverless",
+    summary:
+      "Led full-stack delivery of the MFL Booking e-commerce platform and serverless multi-client microservices for two enterprise retail accounts — accelerating order processing via Redis, Elasticsearch, and AWS AppSync.",
+    highlights: [
+      "Accelerated order-processing speed through React UI workflow optimization, Redis caching, and Elasticsearch query tuning",
+      "Designed serverless microservices on Node.js, AWS Lambda, AWS AppSync (GraphQL), RDS MySQL, and S3 across web and mobile",
+      "Led end-to-end delivery for two enterprise clients across requirements, UAT, stakeholder sign-off, and Agile sprints",
+      "Cut post-deployment defects by 40% via GitHub CI/CD automation and smoke test gates",
+    ],
     tech: [
       "React",
       "Redux",
       "Node.js",
-      "Express.js",
-      "PHP",
-      "REST APIs",
-      "Azure CI/CD",
+      "AWS Lambda",
+      "AppSync GraphQL",
+      "Redis",
+      "Elasticsearch",
+      "RDS MySQL",
     ],
-    description: [
-      "Managed full-stack development of Sonata's MFL Booking e-commerce platform using React, Redux, Node.js, Express.js, PHP, and REST APIs, enabling real-time vendor inventory and purchase order management.",
-      "Improved order processing speed through React UI enhancements, Node.js optimization, and API performance tuning. Enhanced automated smoke testing and CI/CD pipelines.",
-    ],
-    highlights: [
-      "Real-time vendor inventory and purchase order management",
-      "Improved order processing speed via UI + API optimization",
-      "Managed end-to-end delivery for two enterprise clients",
-      "Reduced post-deployment defects through CI/CD improvements",
+    flowSteps: [
+      {
+        step: "01",
+        node: "Commerce Clients",
+        sub: "Web & Mobile UI",
+        protocol: "React · Redux · Webpack",
+        detail:
+          "Streamlined high-volume vendor booking and purchase-order workflows for responsive multi-device retail operations.",
+      },
+      {
+        step: "02",
+        node: "AppSync & Lambda",
+        sub: "Serverless Edge",
+        protocol: "GraphQL · Node.js · Express",
+        detail:
+          "Orchestrated elastic serverless APIs with AWS AppSync and Node.js Lambda alongside core Express REST endpoints.",
+      },
+      {
+        step: "03",
+        node: "Redis & Search",
+        sub: "Hot Cache + Catalog",
+        protocol: "Redis · Elasticsearch",
+        detail:
+          "Served sub-second inventory availability and catalog filtering by pairing Redis hot-key caching with Elasticsearch indices.",
+      },
+      {
+        step: "04",
+        node: "RDS & Smoke CI",
+        sub: "40% Fewer Defects",
+        protocol: "MySQL · S3 · GitHub CI/CD",
+        detail:
+          "Guaranteed transactional order integrity in RDS MySQL while automated CI smoke suites prevented regressions before release.",
+      },
     ],
   },
 ];
 
-// ===== ToolNest Public Build Showcase =====
+// ===== Open-Source Live Proof: ToolNest Ecosystem =====
 export const toolnestShowcase = [
   {
-    code: "TOOLS",
-    title: "Browser-First Utility Suite",
+    code: "AI ATLAS",
+    badge: "17 Live Tracks · Fraud Lab",
+    title: "Interactive AI & LLM Engineering Curriculum",
     description:
-      "55 privacy-first tools for PDFs, images, QR codes, developer encoding, and calculators — executed 100% client-side with zero server uploads.",
-    href: "/tools/",
-  },
-  {
-    code: "AI",
-    title: "AI Atlas — Interactive Tracks",
-    description:
-      "17 hands-on tracks spanning Python, maths, ML, neural networks, GenAI, agentic systems, LangGraph & RAG, and an end-to-end fraud detection lab.",
+      "Hands-on interactive tracks with verified Python/NumPy outputs and animated diagrams — spanning ML, Neural Networks, GenAI, Agentic AI, Building with Claude, LangChain/LangGraph/RAG, and a live streaming Fraud Detection simulator.",
+    highlights: ["LangGraph & RAG", "Building with Claude", "Live Fraud Sim"],
     href: "/tools/ai/",
   },
   {
-    code: "CLOUD",
-    title: "Cloud Lab — AWS Architecture",
+    code: "CLOUD LAB",
+    badge: "82 AWS Concepts · 4 Simulators",
+    title: "AWS Architecture Maps & Policy Simulators",
     description:
-      "Interactive AWS architecture maps, IAM policy evaluator, VPC CIDR subnet planner, and auto-scaling simulator modeled around a real commerce stack.",
+      "Interactive cloud engineering workspace modeling a full React/Node/MySQL stack across 6 growth stages — complete with a live IAM Policy Evaluator, VPC CIDR Subnet Planner, and Target-Tracking Auto-Scaling Lab.",
+    highlights: ["IAM Policy Engine", "VPC CIDR Planner", "Scale Simulator"],
     href: "/tools/cloud/",
   },
   {
-    code: "DOCS",
-    title: "Engineering Handbooks",
+    code: "55 TOOLS",
+    badge: "Vite 7 · React 19 · Module Federation",
+    title: "Browser-First Privacy Utility Platform",
     description:
-      "Interactive Node.js and Redis concept guides pairing production trade-offs, interview angles, and hand-authored animated system diagrams.",
+      "Micro-frontend suite uniting 4 federated remotes (shell, utility, PDF, image) for PDF manipulation, image conversion, JWT/JSON inspection, QR/barcodes, and calculators — 100% client-side with zero server uploads.",
+    highlights: ["Module Federation", "Zero Uploads", "55 Prerendered Routes"],
+    href: "/tools/",
+  },
+  {
+    code: "HANDBOOKS",
+    badge: "Node.js & Redis Internals",
+    title: "Visual Systems & Runtime Handbooks",
+    description:
+      "Production engineering guides covering Node.js event-loop internals, streams, API scaling, and Redis caching topologies — every concept paired with a hand-authored animated system diagram.",
+    highlights: ["Node.js Runtime", "Redis Topologies", "Animated Diagrams"],
     href: "/tools/resources/",
   },
 ];
@@ -207,139 +461,205 @@ export const toolnestShowcase = [
 // ===== Career Timeline =====
 export const careerTimeline = [
   {
-    company: "Wipro (Harman Connected Services)",
-    role: "Principal Engineer",
+    company: "Wipro (formerly HARMAN Connected Services)",
+    location: "Bengaluru, India",
+    role: "Principal Engineer — Healthcare IT",
     date: "Oct 2024 – Aug 2026",
+    highlight: "~80% translation cost cut · 25+ microservices",
     description:
-      "Architected a full-stack clinical trial business rules engine with React, Node.js, and Micro-Frontend architecture. Reduced development time by 30% with AI-assisted tooling (Cursor, Claude, Copilot).",
+      "Built an agentic clinical trial protocol RAG assistant (FastAPI, OpenAI embeddings, Qdrant, PII/injection guardrails) and a multi-agent LangGraph + MCP translation quality platform with COMET consensus scoring (~80% lower cost across 25+ microservices). Architected a React Micro-Frontend clinical platform and RabbitMQ/Node.js microservices.",
     tags: [
-      "React",
-      "Node.js",
-      "MongoDB",
-      "RAG",
-      "LangChain",
       "LangGraph",
-      "Docker",
+      "LangSmith",
+      "MCP",
+      "FastAPI",
+      "Qdrant RAG",
+      "React Micro-FE",
+      "Node.js",
+      "RabbitMQ",
       "Kubernetes",
-      "Micro-Frontend",
     ],
   },
   {
     company: "IBM India Private Limited",
-    role: "Senior System Analyst",
+    location: "Bengaluru, India",
+    role: "Senior System Analyst — Energy, Insurance & Banking",
     date: "Sep 2021 – Oct 2024",
+    highlight: "3 enterprise platforms · 5+ devs mentored",
     description:
-      "Delivered 3 enterprise platforms: Open Balancing Platform (real-time energy grids), IFRS 17 Data Platform (insurance streaming), and Investor Advisory Portal (banking dashboards). Mentored 5+ developers.",
+      "Delivered National Grid's Open Balancing Platform (React, TypeScript, Node.js, GraphQL, S3), the IFRS 17 insurance streaming platform (Kafka, KSQL, microservices), and an Investor Advisory banking portal (PostgreSQL, Material UI). Managed AWS deployments with Docker, Kubernetes & Terraform and mentored 5+ engineers.",
     tags: [
       "React",
-      "Redux Toolkit",
+      "TypeScript",
       "Node.js",
       "GraphQL",
-      "TypeScript",
-      "Kafka",
-      "MySQL",
+      "Apache Kafka",
+      "KSQL",
+      "PostgreSQL",
+      "AWS",
+      "Terraform",
     ],
   },
   {
     company: "Sonata Software Limited",
-    role: "Senior System Analyst",
+    location: "Bengaluru, India",
+    role: "Senior System Analyst — Retail & E-Commerce",
     date: "Jan 2019 – Sep 2021",
+    highlight: "40% fewer deploy defects · 2 enterprise clients",
     description:
-      "Managed full-stack development of the MFL Booking e-commerce platform. Improved order processing speed and reduced post-deployment defects through CI/CD enhancements.",
-    tags: ["React", "Redux", "Node.js", "PHP", "REST APIs", "Azure CI/CD"],
-  },
-  {
-    company: "Cryptograph Technologies",
-    role: "Senior Software Developer",
-    date: "Jun 2018 – Jan 2019",
-    description:
-      "Improved vendor data access efficiency through the Vendor Inquiry Tool. Refactored components to reduce technical debt and enhance sprint delivery.",
-    tags: ["PHP", "CodeIgniter", "MySQL", "JavaScript"],
-  },
-  {
-    company: "Theorem (India) Pvt Ltd",
-    role: "Software Engineer",
-    date: "Aug 2016 – Jun 2018",
-    description:
-      "Engineered PayPal APAC Lifecycle Email Builder using Laravel and PHP, empowering non-technical teams to create and manage scalable HTML email campaigns.",
-    tags: ["Laravel", "PHP", "JavaScript", "REST APIs", "Agile Scrum"],
-  },
-];
-
-// ===== Tech Stack (categorized) =====
-export const techStack = [
-  {
-    category: "Frontend",
-    items: [
-      "React.js",
-      "Redux Toolkit",
-      "TypeScript",
-      "JavaScript ES6+",
-      "HTML5",
-      "CSS3 / SASS",
-      "Material UI",
-      "Bootstrap",
+      "Managed full-stack delivery of the MFL Booking e-commerce platform (React, Redux, Node.js, Redis, Elasticsearch) and designed serverless microservices using AWS Lambda, RDS MySQL, AppSync GraphQL, and S3. Drove GitHub CI/CD and automated smoke testing.",
+    tags: [
+      "React",
+      "Node.js",
+      "AWS Lambda",
+      "AppSync GraphQL",
+      "Redis",
+      "Elasticsearch",
+      "RDS MySQL",
     ],
   },
   {
-    category: "Backend",
+    company: "Cryptograph Technologies Pvt. Ltd",
+    location: "Bengaluru, India",
+    role: "Senior Software Developer — Enterprise Technology",
+    date: "Jun 2018 – Jan 2019",
+    highlight: "Legacy modernization · IBM Cloud",
+    description:
+      "Developed and modernized the enterprise Vendor Inquiry Tool using PHP, CodeIgniter, MySQL, and JavaScript — improving vendor data accessibility, reducing technical debt, and deploying on IBM Cloud.",
+    tags: ["PHP", "CodeIgniter", "MySQL", "JavaScript", "IBM Cloud"],
+  },
+  {
+    company: "Theorem",
+    location: "Bengaluru, India",
+    role: "Software Engineer — Digital Marketing Platforms",
+    date: "Aug 2016 – Jun 2018",
+    highlight: "Enterprise campaign automation",
+    description:
+      "Engineered scalable web modules, RESTful APIs, and responsive campaign management interfaces using Laravel, PHP, MySQL, and JavaScript across Agile Scrum two-week release cycles.",
+    tags: ["Laravel", "PHP", "JavaScript", "MySQL", "REST APIs", "Agile Scrum"],
+  },
+];
+
+// ===== Education & Credentials =====
+export const educationData = [
+  {
+    degree: "Master’s in Engineering of Artificial Intelligence",
+    status: "In Progress",
+    period: "2026 – Present",
+    institution: "VILNIUS TECH (Vilnius Gediminas Technical University)",
+    location: "Vilnius, Lithuania",
+  },
+  {
+    degree: "Bachelor of Engineering in Computer Science",
+    status: "Graduated",
+    period: "2009 – 2013",
+    institution: "Visvesvaraya Technological University (VTU)",
+    location: "Karnataka, India",
+  },
+];
+
+export const languagesData = [
+  { language: "English", level: "C1 Proficient" },
+  { language: "Kannada", level: "Native" },
+  { language: "Lithuanian", level: "A1 Elementary" },
+];
+
+// ===== Categorized Technical Matrix =====
+export const techStack = [
+  {
+    category: "LLM & Agentic AI",
+    domain: "ai",
+    items: [
+      "LangGraph",
+      "LangSmith",
+      "LangChain",
+      "Model Context Protocol (MCP)",
+      "Hybrid RAG",
+      "Qdrant Vector Search",
+      "OpenAI API",
+      "Claude API",
+      "COMET / LLM Evaluation",
+      "LLM Guardrails (PII & Injection)",
+      "FastAPI",
+      "Pydantic",
+    ],
+  },
+  {
+    category: "Frontend & Architecture",
+    domain: "frontend",
+    items: [
+      "React.js",
+      "TypeScript",
+      "JavaScript (ES6+)",
+      "Redux Toolkit",
+      "Redux-Saga",
+      "Micro-Frontends",
+      "Module Federation",
+      "Next.js",
+      "Material UI",
+      "Webpack / Vite",
+      "HTML5 & CSS3 / SCSS",
+    ],
+  },
+  {
+    category: "Backend & APIs",
+    domain: "backend",
     items: [
       "Node.js",
       "Express.js",
       "Python",
-      "FastAPI",
-      "Pydantic",
+      "GraphQL (Apollo / AppSync)",
+      "RESTful API Design",
+      "Microservices",
+      "Event-Driven Architecture",
       "PHP",
       "Laravel",
-      "GraphQL",
-      "REST APIs",
-      "Kafka",
-      "Microservices",
+      "CodeIgniter",
     ],
   },
   {
-    category: "Database",
-    items: ["MySQL", "MongoDB", "PostgreSQL", "Redis"],
+    category: "Data, Search & Messaging",
+    domain: "backend",
+    items: [
+      "PostgreSQL",
+      "MySQL",
+      "MongoDB",
+      "Redis",
+      "Elasticsearch",
+      "Qdrant",
+      "Apache Kafka",
+      "KSQL",
+      "RabbitMQ",
+    ],
   },
   {
-    category: "Cloud & DevOps",
+    category: "Cloud, DevOps & Observability",
+    domain: "cloud",
     items: [
+      "AWS (Lambda, S3, RDS, AppSync)",
+      "Microsoft Azure",
       "Docker",
       "Kubernetes",
-      "Azure",
-      "AWS",
-      "GitLab CI/CD",
+      "Terraform",
       "GitHub Actions",
+      "GitLab CI/CD",
+      "Datadog",
+      "Splunk",
+      "Grafana",
     ],
   },
   {
-    category: "Tools & Methods",
+    category: "AI-Assisted Engineering & Practices",
+    domain: "ai",
     items: [
-      "Git",
-      "GitHub",
-      "GitLab",
-      "JIRA",
-      "Agile / Scrum",
-      "CI/CD Pipelines",
-      "VS Code",
-    ],
-  },
-  {
-    category: "AI-Assisted Dev",
-    items: ["GitHub Copilot", "Claude", "Cursor", "Prompt Engineering"],
-  },
-  {
-    category: "Generative AI & Agents",
-    items: [
-      "Generative AI",
-      "RAG",
-      "LangChain",
-      "LangGraph",
-      "Agentic AI Systems",
-      "Tool Calling",
-      "Vector Search",
-      "AI Evaluation",
-      "Python AI Services",
+      "Claude Code",
+      "Cursor",
+      "GitHub Copilot",
+      "System Design",
+      "API Governance",
+      "Automated Smoke Testing",
+      "Agile / Scrum Leadership",
+      "Code Reviews & Mentoring",
     ],
   },
 ];

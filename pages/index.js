@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Head from "next/head";
 import Seo from "../src/components/Seo";
 import {
@@ -6,35 +6,22 @@ import {
   contactInfo,
   impactMetrics,
   engineeringPillars,
-  portfolioData,
+  flagshipSystems,
   toolnestShowcase,
   careerTimeline,
+  educationData,
+  languagesData,
   techStack,
 } from "../src/constants";
 import s from "../styles/Portfolio.module.css";
 
-const WORK_FILTERS = [
-  { id: "all", label: "All Work" },
-  { id: "healthcare", label: "Healthcare & AI" },
-  { id: "finance", label: "Energy & Finance" },
-  { id: "commerce", label: "E-Commerce" },
-  { id: "enterprise", label: "Enterprise" },
+const MATRIX_FILTERS = [
+  { id: "all", label: "All Capabilities" },
+  { id: "ai", label: "GenAI, RAG & Agents" },
+  { id: "frontend", label: "Frontend & Micro-FE" },
+  { id: "backend", label: "Backend, Data & Streaming" },
+  { id: "cloud", label: "Cloud, DevOps & Observability" },
 ];
-
-const STACK_FILTER_MAP = {
-  all: null,
-  frontend: ["Frontend"],
-  backend: ["Backend", "Database"],
-  cloud: ["Cloud & DevOps", "Tools & Methods"],
-  ai: ["Generative AI & Agents", "AI-Assisted Dev"],
-};
-
-function getProjectGroup(category) {
-  if (category.includes("Healthcare")) return "healthcare";
-  if (category.includes("Energy") || category.includes("Banking")) return "finance";
-  if (category.includes("Retail") || category.includes("E-Commerce")) return "commerce";
-  return "enterprise";
-}
 
 function Icon({ name = "arrowUpRight", size = 16, ...props }) {
   return (
@@ -44,7 +31,7 @@ function Icon({ name = "arrowUpRight", size = 16, ...props }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.75"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -71,6 +58,27 @@ function Icon({ name = "arrowUpRight", size = 16, ...props }) {
         <>
           <rect x="2" y="4" width="20" height="16" rx="2" />
           <path d="m22 7-10 6L2 7" />
+        </>
+      )}
+      {name === "phone" && (
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+      )}
+      {name === "pin" && (
+        <>
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </>
+      )}
+      {name === "shield" && (
+        <>
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="m9 12 2 2 4-4" />
+        </>
+      )}
+      {name === "search" && (
+        <>
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
         </>
       )}
       {name === "copy" && (
@@ -101,202 +109,196 @@ function Icon({ name = "arrowUpRight", size = 16, ...props }) {
           <line x1="6" y1="6" x2="18" y2="18" />
         </>
       )}
+      {name === "arrowRight" && (
+        <>
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </>
+      )}
       {name === "arrowUpRight" && <path d="M7 17 17 7M7 7h10v10" />}
     </svg>
   );
 }
 
-function ArchitectureDiagram({ index }) {
-  const configs = [
-    {
-      label: "ARCH · 01",
-      tag: "RAG + Micro-FE",
-      footnote: "3 independent frontend teams · Docker & Kubernetes CI/CD",
-      svg: (
-        <svg viewBox="0 0 360 190" className={s.archSvg} role="img" aria-label="Clinical Trial Platform architecture diagram">
-          <defs>
-            <marker id="arr1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0 1 L7 4 L0 7 z" fill="var(--accent)" />
-            </marker>
-          </defs>
-          {/* Left: Micro-Frontend Shell */}
-          <rect x="8" y="34" width="96" height="122" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="56" y="54" textAnchor="middle" fill="var(--accent)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">MICRO-FRONTEND</text>
-          <rect x="18" y="66" width="76" height="22" rx="4" fill="var(--surface-sunken)" stroke="var(--line)" />
-          <text x="56" y="80" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontFamily="Inter, sans-serif">Team A · Rules</text>
-          <rect x="18" y="94" width="76" height="22" rx="4" fill="var(--surface-sunken)" stroke="var(--line)" />
-          <text x="56" y="108" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontFamily="Inter, sans-serif">Team B · Trials</text>
-          <rect x="18" y="122" width="76" height="22" rx="4" fill="var(--surface-sunken)" stroke="var(--line)" />
-          <text x="56" y="136" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontFamily="Inter, sans-serif">Team C · UI</text>
-
-          {/* Arrows to middle */}
-          <line x1="104" y1="74" x2="138" y2="62" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr1)" />
-          <line x1="104" y1="118" x2="138" y2="128" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr1)" />
-
-          {/* Middle top: Node API */}
-          <rect x="142" y="34" width="102" height="54" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="193" y="54" textAnchor="middle" fill="var(--ink)" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">Node.js API</text>
-          <text x="193" y="70" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">Express · Rules</text>
-
-          {/* Middle bottom: Python AI */}
-          <rect x="142" y="102" width="102" height="54" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" strokeOpacity="0.55" />
-          <text x="193" y="122" textAnchor="middle" fill="var(--ink)" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">FastAPI AI</text>
-          <text x="193" y="138" textAnchor="middle" fill="var(--accent)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">LangGraph · RAG</text>
-
-          {/* Arrows to right */}
-          <line x1="244" y1="61" x2="268" y2="61" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr1)" />
-          <line x1="244" y1="129" x2="268" y2="129" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr1)" />
-
-          {/* Right: Data stores */}
-          <rect x="272" y="38" width="80" height="46" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="312" y="59" textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">MongoDB</text>
-          <text x="312" y="73" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="JetBrains Mono, monospace">Clinical Data</text>
-
-          <rect x="272" y="106" width="80" height="46" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="312" y="127" textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">Vector DB</text>
-          <text x="312" y="141" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="JetBrains Mono, monospace">Protocols</text>
-        </svg>
-      ),
-    },
-    {
-      label: "ARCH · 02",
-      tag: "Enterprise Portal",
-      footnote: "Reusable MVC modules · Boundary validation · REST integration",
-      svg: (
-        <svg viewBox="0 0 360 190" className={s.archSvg} role="img" aria-label="Vendor Enquiry Portal architecture diagram">
-          <defs>
-            <marker id="arr2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0 1 L7 4 L0 7 z" fill="var(--accent)" />
-            </marker>
-          </defs>
-          <rect x="12" y="66" width="84" height="58" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="54" y="92" textAnchor="middle" fill="var(--ink)" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">Portal UI</text>
-          <text x="54" y="108" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">JavaScript</text>
-
-          <line x1="96" y1="95" x2="128" y2="95" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr2)" />
-
-          <rect x="132" y="42" width="108" height="106" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="186" y="64" textAnchor="middle" fill="var(--accent)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">CODEIGNITER / PHP</text>
-          <rect x="144" y="74" width="84" height="20" rx="3" fill="var(--surface-sunken)" stroke="var(--line)" />
-          <text x="186" y="88" textAnchor="middle" fill="var(--ink)" fontSize="9" fontFamily="Inter, sans-serif">Validation Layer</text>
-          <rect x="144" y="100" width="84" height="20" rx="3" fill="var(--surface-sunken)" stroke="var(--line)" />
-          <text x="186" y="114" textAnchor="middle" fill="var(--ink)" fontSize="9" fontFamily="Inter, sans-serif">Enquiry Modules</text>
-          <rect x="144" y="124" width="84" height="16" rx="3" fill="var(--accent-soft)" />
-          <text x="186" y="135" textAnchor="middle" fill="var(--accent)" fontSize="8" fontFamily="JetBrains Mono, monospace">REST APIs</text>
-
-          <line x1="240" y1="95" x2="270" y2="95" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr2)" />
-
-          <rect x="274" y="66" width="76" height="58" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="312" y="92" textAnchor="middle" fill="var(--ink)" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">MySQL</text>
-          <text x="312" y="108" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">Workflows</text>
-        </svg>
-      ),
-    },
-    {
-      label: "ARCH · 03",
-      tag: "Streaming + GraphQL",
-      footnote: "3 platforms shipped · Real-time grid, IFRS 17 & wealth dashboards",
-      svg: (
-        <svg viewBox="0 0 360 190" className={s.archSvg} role="img" aria-label="Energy, Banking and Insurance platforms architecture diagram">
-          <defs>
-            <marker id="arr3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0 1 L7 4 L0 7 z" fill="var(--accent)" />
-            </marker>
-          </defs>
-          <rect x="8" y="28" width="96" height="36" rx="5" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="56" y="45" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">Open Balancing</text>
-          <text x="56" y="57" textAnchor="middle" fill="var(--muted)" fontSize="7.5" fontFamily="JetBrains Mono, monospace">Energy Grid UI</text>
-
-          <rect x="8" y="76" width="96" height="36" rx="5" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="56" y="93" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">IFRS 17 Platform</text>
-          <text x="56" y="105" textAnchor="middle" fill="var(--muted)" fontSize="7.5" fontFamily="JetBrains Mono, monospace">Insurance UI</text>
-
-          <rect x="8" y="124" width="96" height="36" rx="5" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="56" y="141" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">Advisory Portal</text>
-          <text x="56" y="153" textAnchor="middle" fill="var(--muted)" fontSize="7.5" fontFamily="JetBrains Mono, monospace">Banking UI</text>
-
-          <line x1="104" y1="46" x2="140" y2="58" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr3)" />
-          <line x1="104" y1="94" x2="140" y2="94" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr3)" />
-          <line x1="104" y1="142" x2="140" y2="128" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr3)" />
-
-          <rect x="144" y="34" width="102" height="50" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="195" y="56" textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">GraphQL &amp; REST</text>
-          <text x="195" y="71" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="JetBrains Mono, monospace">Node.js · TS</text>
-
-          <rect x="144" y="102" width="102" height="50" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" strokeOpacity="0.55" />
-          <text x="195" y="124" textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">Apache Kafka</text>
-          <text x="195" y="139" textAnchor="middle" fill="var(--accent)" fontSize="8" fontFamily="JetBrains Mono, monospace">Event Streams</text>
-
-          <line x1="246" y1="59" x2="270" y2="59" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr3)" />
-          <line x1="246" y1="127" x2="270" y2="127" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr3)" />
-
-          <rect x="274" y="38" width="78" height="110" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="313" y="66" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">Microservices</text>
-          <line x1="286" y1="82" x2="340" y2="82" stroke="var(--line)" />
-          <text x="313" y="102" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">PostgreSQL</text>
-          <text x="313" y="118" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">MySQL</text>
-          <text x="313" y="134" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">AWS S3</text>
-        </svg>
-      ),
-    },
-    {
-      label: "ARCH · 04",
-      tag: "Commerce + CI/CD",
-      footnote: "Real-time vendor inventory · Automated smoke tests on Azure CI/CD",
-      svg: (
-        <svg viewBox="0 0 360 190" className={s.archSvg} role="img" aria-label="MFL Booking E-Commerce platform architecture diagram">
-          <defs>
-            <marker id="arr4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M0 1 L7 4 L0 7 z" fill="var(--accent)" />
-            </marker>
-          </defs>
-          <rect x="10" y="60" width="90" height="68" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="55" y="88" textAnchor="middle" fill="var(--ink)" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">React UI</text>
-          <text x="55" y="104" textAnchor="middle" fill="var(--muted)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">Redux · Orders</text>
-
-          <line x1="100" y1="94" x2="132" y2="94" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr4)" />
-
-          <rect x="136" y="42" width="102" height="104" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="187" y="65" textAnchor="middle" fill="var(--ink)" fontSize="10.5" fontWeight="600" fontFamily="Inter, sans-serif">Node &amp; PHP</text>
-          <text x="187" y="81" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="JetBrains Mono, monospace">Express · REST</text>
-          <line x1="148" y1="94" x2="226" y2="94" stroke="var(--line)" />
-          <text x="187" y="114" textAnchor="middle" fill="var(--accent)" fontSize="8.5" fontFamily="JetBrains Mono, monospace">AWS Lambda</text>
-          <text x="187" y="129" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="JetBrains Mono, monospace">AppSync GraphQL</text>
-
-          <line x1="238" y1="74" x2="266" y2="62" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr4)" />
-          <line x1="238" y1="114" x2="266" y2="126" stroke="var(--accent)" strokeWidth="1.2" markerEnd="url(#arr4)" />
-
-          <rect x="270" y="38" width="80" height="46" rx="6" fill="var(--surface)" stroke="var(--line-strong)" />
-          <text x="310" y="59" textAnchor="middle" fill="var(--ink)" fontSize="10" fontWeight="600" fontFamily="Inter, sans-serif">RDS &amp; S3</text>
-          <text x="310" y="73" textAnchor="middle" fill="var(--muted)" fontSize="8" fontFamily="JetBrains Mono, monospace">Inventory</text>
-
-          <rect x="270" y="106" width="80" height="46" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" strokeOpacity="0.55" />
-          <text x="310" y="127" textAnchor="middle" fill="var(--ink)" fontSize="9.5" fontWeight="600" fontFamily="Inter, sans-serif">Azure CI/CD</text>
-          <text x="310" y="141" textAnchor="middle" fill="var(--accent)" fontSize="8" fontFamily="JetBrains Mono, monospace">Smoke Tests</text>
-        </svg>
-      ),
-    },
+function InteractiveBlueprintSvg({ system, activeStage, onSelectStage }) {
+  const boxes = [
+    { x: 16, y: 16, w: 184, h: 72 },
+    { x: 260, y: 16, w: 184, h: 72 },
+    { x: 260, y: 132, w: 184, h: 72 },
+    { x: 16, y: 132, w: 184, h: 72 },
   ];
 
-  const cfg = configs[index] || configs[0];
   return (
-    <div className={s.caseDiagram}>
-      <div className={s.diagramMeta}>
-        <span>{cfg.label}</span>
-        <strong>{cfg.tag}</strong>
-      </div>
-      {cfg.svg}
-      <p className={s.diagramFootnote}>{cfg.footnote}</p>
-    </div>
+    <svg
+      viewBox="0 0 460 220"
+      className={s.blueprintSvg}
+      role="img"
+      aria-label={`${system.title} interactive system architecture blueprint`}
+    >
+      <defs>
+        <marker
+          id="bpArrow"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M0 1 L7 4 L0 7 z" fill="var(--accent)" />
+        </marker>
+        <marker
+          id="bpArrowMuted"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
+          <path d="M0 1 L7 4 L0 7 z" fill="var(--faint)" />
+        </marker>
+      </defs>
+
+      {/* Connector 01 -> 02 (top left to top right) */}
+      <line
+        x1="200"
+        y1="52"
+        x2="254"
+        y2="52"
+        stroke={activeStage === 0 || activeStage === 1 ? "var(--accent)" : "var(--line-strong)"}
+        strokeWidth={activeStage === 0 || activeStage === 1 ? "1.8" : "1.3"}
+        className={activeStage === 0 ? s.flowLineActive : undefined}
+        markerEnd={activeStage === 0 || activeStage === 1 ? "url(#bpArrow)" : "url(#bpArrowMuted)"}
+      />
+
+      {/* Connector 02 -> 03 (top right down to bottom right) */}
+      <line
+        x1="352"
+        y1="88"
+        x2="352"
+        y2="126"
+        stroke={activeStage === 1 || activeStage === 2 ? "var(--accent)" : "var(--line-strong)"}
+        strokeWidth={activeStage === 1 || activeStage === 2 ? "1.8" : "1.3"}
+        className={activeStage === 1 ? s.flowLineActive : undefined}
+        markerEnd={activeStage === 1 || activeStage === 2 ? "url(#bpArrow)" : "url(#bpArrowMuted)"}
+      />
+
+      {/* Connector 03 -> 04 (bottom right to bottom left) */}
+      <line
+        x1="260"
+        y1="168"
+        x2="206"
+        y2="168"
+        stroke={activeStage === 2 || activeStage === 3 ? "var(--accent)" : "var(--line-strong)"}
+        strokeWidth={activeStage === 2 || activeStage === 3 ? "1.8" : "1.3"}
+        className={activeStage === 2 ? s.flowLineActive : undefined}
+        markerEnd={activeStage === 2 || activeStage === 3 ? "url(#bpArrow)" : "url(#bpArrowMuted)"}
+      />
+
+      {/* Feedback / Telemetry loop 04 -> 01 */}
+      <line
+        x1="108"
+        y1="132"
+        x2="108"
+        y2="94"
+        stroke={activeStage === 3 ? "var(--accent)" : "var(--line)"}
+        strokeWidth="1.2"
+        strokeDasharray="3 4"
+        markerEnd={activeStage === 3 ? "url(#bpArrow)" : "url(#bpArrowMuted)"}
+      />
+
+      {/* Center architecture status label */}
+      <rect
+        x="166"
+        y="98"
+        width="128"
+        height="24"
+        rx="12"
+        fill="var(--surface)"
+        stroke="var(--line-strong)"
+      />
+      <text
+        x="230"
+        y="113"
+        textAnchor="middle"
+        fill="var(--muted)"
+        fontSize="8.5"
+        fontFamily="JetBrains Mono, monospace"
+        letterSpacing="0.6"
+      >
+        {`STAGE 0${activeStage + 1} / 04 ACTIVE`}
+      </text>
+
+      {/* 4 Clickable Subsystem Nodes */}
+      {system.flowSteps.map((st, idx) => {
+        const b = boxes[idx];
+        const isActive = idx === activeStage;
+        return (
+          <g
+            key={st.step}
+            className={s.svgNodeGroup}
+            onClick={() => onSelectStage(idx)}
+          >
+            <rect
+              x={b.x}
+              y={b.y}
+              width={b.w}
+              height={b.h}
+              rx="10"
+              fill={isActive ? "var(--accent-soft)" : "var(--surface)"}
+              stroke={isActive ? "var(--accent)" : "var(--line-strong)"}
+              strokeWidth={isActive ? "1.6" : "1"}
+            />
+            <text
+              x={b.x + 14}
+              y={b.y + 21}
+              fill={isActive ? "var(--accent)" : "var(--faint)"}
+              fontSize="9"
+              fontWeight="600"
+              fontFamily="JetBrains Mono, monospace"
+            >
+              {`STAGE ${st.step}`}
+            </text>
+            <circle
+              cx={b.x + b.w - 15}
+              cy={b.y + 18}
+              r="3.5"
+              fill={isActive ? "var(--accent)" : "var(--line-strong)"}
+            />
+            <text
+              x={b.x + 14}
+              y={b.y + 43}
+              fill="var(--ink)"
+              fontSize="12.5"
+              fontWeight="600"
+              fontFamily="Plus Jakarta Sans, Inter, sans-serif"
+            >
+              {st.node}
+            </text>
+            <text
+              x={b.x + 14}
+              y={b.y + 60}
+              fill="var(--muted)"
+              fontSize="9.5"
+              fontFamily="JetBrains Mono, monospace"
+            >
+              {st.sub}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
   );
 }
 
-const ExternalLink = ({ href, className, children }) => (
+const ExternalLink = ({ href, className, children, ...rest }) => (
   <a
     href={href}
     target="_blank"
     rel="noopener noreferrer"
     className={className}
+    {...rest}
   >
     {children}
   </a>
@@ -304,21 +306,33 @@ const ExternalLink = ({ href, className, children }) => (
 
 export default function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const [activeNav, setActiveNav] = useState("home");
   const [theme, setTheme] = useState("dark");
-  const [workFilter, setWorkFilter] = useState("all");
-  const [stackFilter, setStackFilter] = useState("all");
-  const [copied, setCopied] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+
+  const [selectedSystemIdx, setSelectedSystemIdx] = useState(0);
+  const [activeStage, setActiveStage] = useState(0);
+  const [matrixFilter, setMatrixFilter] = useState("all");
+
+  const [copiedField, setCopiedField] = useState("");
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [cmdQuery, setCmdQuery] = useState("");
+  const [cmdCursor, setCmdCursor] = useState(0);
+  const cmdInputRef = useRef(null);
+
+  const currentSystem = flagshipSystems[selectedSystemIdx] || flagshipSystems[0];
+  const currentStageData =
+    currentSystem.flowSteps[activeStage] || currentSystem.flowSteps[0];
 
   useEffect(() => {
     const initial =
       document.documentElement.getAttribute("data-theme") || "dark";
     setTheme(initial);
 
-    const observer = new IntersectionObserver(
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting) setActiveNav(entry.target.id);
         });
       },
       { rootMargin: "-20% 0px -60% 0px" },
@@ -326,18 +340,59 @@ export default function Index() {
 
     document
       .querySelectorAll("main section[id]")
-      .forEach((section) => observer.observe(section));
+      .forEach((sec) => sectionObserver.observe(sec));
 
-    const handleKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(s.revealVisible);
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06 },
+    );
+
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      el.classList.add(s.reveal);
+      revealObserver.observe(el);
+    });
+
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      setScrollPct(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
     };
-    window.addEventListener("keydown", handleKey);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+        setCmdQuery("");
+        setCmdCursor(0);
+      } else if (e.key === "Escape") {
+        setCmdOpen(false);
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      observer.disconnect();
-      window.removeEventListener("keydown", handleKey);
+      sectionObserver.disconnect();
+      revealObserver.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
+
+  useEffect(() => {
+    if (cmdOpen && cmdInputRef.current) {
+      cmdInputRef.current.focus();
+    }
+  }, [cmdOpen]);
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -348,31 +403,198 @@ export default function Index() {
     } catch (e) {}
   };
 
-  const copyEmail = async () => {
+  const copyValue = async (text, label) => {
     try {
-      await navigator.clipboard.writeText(contactInfo.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(text);
+      setCopiedField(label);
+      setTimeout(() => setCopiedField(""), 2200);
     } catch (e) {
-      window.location.href = `mailto:${contactInfo.email}`;
+      if (label === "email") {
+        window.location.href = `mailto:${contactInfo.email}`;
+      }
     }
   };
 
-  const filteredWork = useMemo(() => {
-    if (workFilter === "all") return portfolioData;
-    return portfolioData.filter(
-      (item) => getProjectGroup(item.category) === workFilter,
+  const jumpTo = (hash) => {
+    setCmdOpen(false);
+    setMenuOpen(false);
+    const el = document.querySelector(hash);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const commands = useMemo(
+    () => [
+      {
+        id: "nav-systems",
+        group: "Section",
+        label: "Flagship AI & Enterprise Systems Blueprint",
+        hint: "#work",
+        run: () => jumpTo("#work"),
+      },
+      {
+        id: "nav-profile",
+        group: "Section",
+        label: "Executive Summary & Core Engineering Pillars",
+        hint: "#about",
+        run: () => jumpTo("#about"),
+      },
+      {
+        id: "nav-toolnest",
+        group: "Section",
+        label: "ToolNest Open-Source Ecosystem (55 Tools & 20 Labs)",
+        hint: "#toolnest",
+        run: () => jumpTo("#toolnest"),
+      },
+      {
+        id: "nav-experience",
+        group: "Section",
+        label: "Career Ledger, VILNIUS TECH M.Eng. & EU Work Permit",
+        hint: "#experience",
+        run: () => jumpTo("#experience"),
+      },
+      {
+        id: "nav-stack",
+        group: "Section",
+        label: "Categorized Technical Matrix",
+        hint: "#stack",
+        run: () => jumpTo("#stack"),
+      },
+      {
+        id: "nav-contact",
+        group: "Section",
+        label: "Hiring & Direct Contact Details",
+        hint: "#contact",
+        run: () => jumpTo("#contact"),
+      },
+      {
+        id: "act-cv",
+        group: "Hiring",
+        label: "Download Latest Résumé (PDF)",
+        hint: "PDF ↓",
+        run: () => {
+          setCmdOpen(false);
+          window.open(siteConfig.cvFile, "_blank");
+        },
+      },
+      {
+        id: "act-email",
+        group: "Hiring",
+        label: `Copy Email — ${contactInfo.email}`,
+        hint: "Copy",
+        run: () => {
+          copyValue(contactInfo.email, "email");
+          setCmdOpen(false);
+        },
+      },
+      {
+        id: "act-phone",
+        group: "Hiring",
+        label: `Copy Phone — ${contactInfo.phone}`,
+        hint: "Copy",
+        run: () => {
+          copyValue(contactInfo.phone, "phone");
+          setCmdOpen(false);
+        },
+      },
+      {
+        id: "live-ai-atlas",
+        group: "Live App",
+        label: "Open AI Atlas — 17 Interactive AI & LangGraph Tracks",
+        hint: "/tools/ai/",
+        run: () => {
+          setCmdOpen(false);
+          window.location.href = "/tools/ai/";
+        },
+      },
+      {
+        id: "live-cloud",
+        group: "Live App",
+        label: "Open Cloud Lab — AWS Architecture & IAM Simulators",
+        hint: "/tools/cloud/",
+        run: () => {
+          setCmdOpen(false);
+          window.location.href = "/tools/cloud/";
+        },
+      },
+      {
+        id: "live-tools",
+        group: "Live App",
+        label: "Launch ToolNest — 55 Client-Side Browser Utilities",
+        hint: "/tools/",
+        run: () => {
+          setCmdOpen(false);
+          window.location.href = "/tools/";
+        },
+      },
+      {
+        id: "ext-linkedin",
+        group: "Social",
+        label: "Open LinkedIn Profile",
+        hint: "linkedin.com ↗",
+        run: () => {
+          setCmdOpen(false);
+          window.open(siteConfig.socialLinks.linkedin, "_blank", "noopener");
+        },
+      },
+      {
+        id: "ext-github",
+        group: "Social",
+        label: "Open GitHub (@shashikanth077)",
+        hint: "github.com ↗",
+        run: () => {
+          setCmdOpen(false);
+          window.open(siteConfig.socialLinks.github, "_blank", "noopener");
+        },
+      },
+      {
+        id: "act-theme",
+        group: "Theme",
+        label: `Switch to ${theme === "dark" ? "Archival Ivory (Light)" : "Warm Obsidian (Dark)"} Theme`,
+        hint: "Toggle",
+        run: () => {
+          toggleTheme();
+          setCmdOpen(false);
+        },
+      },
+    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [theme],
+  );
+
+  const filteredCommands = useMemo(() => {
+    const q = cmdQuery.trim().toLowerCase();
+    if (!q) return commands;
+    return commands.filter(
+      (c) =>
+        c.label.toLowerCase().includes(q) ||
+        c.group.toLowerCase().includes(q) ||
+        c.hint.toLowerCase().includes(q),
     );
-  }, [workFilter]);
+  }, [cmdQuery, commands]);
 
-  const highlightedCategories = STACK_FILTER_MAP[stackFilter];
+  const onCmdKeyDown = (e) => {
+    if (!filteredCommands.length) return;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setCmdCursor((c) => (c + 1) % filteredCommands.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setCmdCursor(
+        (c) => (c - 1 + filteredCommands.length) % filteredCommands.length,
+      );
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      const target = filteredCommands[cmdCursor] || filteredCommands[0];
+      if (target) target.run();
+    }
+  };
 
-  const navLinks = [
+  const navItems = [
     ["about", "Profile"],
-    ["work", "Work"],
+    ["work", "Systems"],
     ["toolnest", "ToolNest"],
     ["experience", "Experience"],
-    ["stack", "Stack"],
+    ["stack", "Capabilities"],
     ["contact", "Contact"],
   ];
 
@@ -391,46 +613,62 @@ export default function Index() {
         Skip to content
       </a>
 
-      {/* Header */}
+      {/* Sticky Glass Header */}
       <header className={s.header}>
         <div className={s.navInner}>
-          <a href="#home" className={s.brand} aria-label="Shashikanth H R home">
-            <span className={s.brandMark}>
-              shashikanth<span>.</span>
+          <a
+            href="#home"
+            className={s.brand}
+            aria-label="Shashikanth H R home"
+          >
+            <span className={s.brandMonogram}>
+              S<span>.</span>
             </span>
-            <span className={s.brandMeta}>Full-Stack · AI</span>
+            <span className={s.brandText}>
+              <span className={s.brandName}>Shashikanth H R</span>
+              <span className={s.brandSub}>Full-Stack · GenAI · Cloud</span>
+            </span>
           </a>
 
-          <div className={s.navControls}>
-            <nav
-              id="main-navigation"
-              className={`${s.nav} ${menuOpen ? s.navOpen : ""}`}
-              aria-label="Main navigation"
-            >
-              {navLinks.map(([id, label]) => (
-                <a
-                  key={id}
-                  href={`#${id}`}
-                  className={s.navLink}
-                  aria-current={active === id ? "location" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {label}
-                </a>
-              ))}
-              <ExternalLink
-                href={siteConfig.socialLinks.github}
-                className={s.navAction}
+          <nav
+            id="main-navigation"
+            className={`${s.nav} ${menuOpen ? s.navOpen : ""}`}
+            aria-label="Primary navigation"
+          >
+            {navItems.map(([id, label]) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={s.navLink}
+                aria-current={activeNav === id ? "location" : undefined}
+                onClick={() => setMenuOpen(false)}
               >
-                <Icon name="github" size={15} />
-                GitHub
-              </ExternalLink>
-            </nav>
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className={s.navActions}>
+            <button
+              type="button"
+              id="command-palette-trigger"
+              className={s.cmdTrigger}
+              onClick={() => {
+                setCmdOpen(true);
+                setCmdQuery("");
+                setCmdCursor(0);
+              }}
+              aria-label="Open quick command menu"
+            >
+              <Icon name="search" size={14} />
+              <span>Quick Jump</span>
+              <kbd className={s.kbd}>⌘K</kbd>
+            </button>
 
             <button
               type="button"
               id="theme-toggle"
-              className={s.themeToggle}
+              className={s.iconBtn}
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
               title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
@@ -438,11 +676,20 @@ export default function Index() {
               <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
             </button>
 
+            <ExternalLink
+              href={siteConfig.socialLinks.github}
+              className={s.iconBtn}
+              aria-label="GitHub profile"
+              title="GitHub (@shashikanth077)"
+            >
+              <Icon name="github" size={16} />
+            </ExternalLink>
+
             <button
               type="button"
               id="menu-toggle"
               className={s.menuButton}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={menuOpen}
               aria-controls="main-navigation"
               onClick={() => setMenuOpen((prev) => !prev)}
@@ -452,302 +699,411 @@ export default function Index() {
             </button>
           </div>
         </div>
+        <div
+          className={s.scrollBar}
+          style={{ width: `${scrollPct}%` }}
+          aria-hidden="true"
+        />
       </header>
 
       <main id="main">
-        {/* Hero */}
-        <section id="home" className={s.container}>
-          <div className={s.hero}>
+        {/* Hero + Executive Credentials Dossier */}
+        <section id="home" className={`${s.container} ${s.heroWrap}`}>
+          <div className={s.heroGrid}>
             <div>
-              <p className={s.heroRole}>
-                Principal &amp; Senior Full-Stack Engineer
+              <p className={s.heroEyebrow}>
+                Senior Full-Stack &amp; AI Engineer · 9+ Years Enterprise Delivery
               </p>
               <h1 className={s.heroTitle}>
-                Resilient systems.
+                Enterprise scale.
                 <br />
-                <em>Practical AI.</em>
+                <em>Agentic intelligence.</em>
               </h1>
-              <p className={s.heroDesc}>
-                I’m <strong>Shashikanth H R</strong> — a software engineer with{" "}
-                <strong>10+ years of experience</strong> architecting scalable
-                web platforms across healthcare, energy, banking, insurance, and
-                retail. Pairing React &amp; Node.js depth with cloud delivery
-                and grounded Python RAG workflows.
+              <p className={s.heroSummary}>
+                I’m <strong>Shashikanth Hosur Ramegowda</strong> — architecting
+                resilient <strong>React, TypeScript &amp; Node.js</strong>{" "}
+                platforms alongside production{" "}
+                <strong>Hybrid RAG, LangGraph &amp; MCP</strong> multi-agent
+                systems across healthcare, energy, banking, insurance, and
+                retail.
               </p>
-              <div className={s.heroActions}>
+
+              <div className={s.heroCtas}>
                 <a href="#work" className={s.btnPrimary}>
-                  View selected work
+                  Explore Flagship Systems
                   <Icon name="arrowUpRight" size={16} />
                 </a>
-                <a href={siteConfig.cvFile} download className={s.btnSecondary}>
+                <a
+                  href={siteConfig.cvFile}
+                  download
+                  className={s.btnSecondary}
+                >
                   <Icon name="download" size={15} />
-                  Download résumé
+                  Download Résumé (PDF)
                 </a>
+                <button
+                  type="button"
+                  id="hero-copy-email"
+                  className={s.btnGhost}
+                  onClick={() => copyValue(contactInfo.email, "heroEmail")}
+                >
+                  <Icon
+                    name={copiedField === "heroEmail" ? "check" : "copy"}
+                    size={14}
+                  />
+                  {copiedField === "heroEmail"
+                    ? "Email Copied"
+                    : "Copy Email"}
+                </button>
               </div>
-              <div className={s.heroLinks}>
-                <ExternalLink href={siteConfig.socialLinks.github}>
-                  <Icon name="github" size={15} />
-                  GitHub
-                </ExternalLink>
+
+              <div className={s.heroQuickMeta}>
                 <ExternalLink href={siteConfig.socialLinks.linkedin}>
-                  <Icon name="linkedin" size={15} />
+                  <Icon name="linkedin" size={14} />
                   LinkedIn
                 </ExternalLink>
-                <a href={`mailto:${contactInfo.email}`}>
-                  <Icon name="mail" size={15} />
-                  {contactInfo.email}
+                <ExternalLink href={siteConfig.socialLinks.github}>
+                  <Icon name="github" size={14} />
+                  GitHub
+                </ExternalLink>
+                <a href={contactInfo.phoneHref}>
+                  <Icon name="phone" size={14} />
+                  {contactInfo.phone}
+                </a>
+                <a href="/tools/">
+                  ToolNest Live Platform
+                  <Icon name="arrowUpRight" size={13} />
                 </a>
               </div>
             </div>
 
-            <aside className={s.dossier} aria-label="Engineer profile summary">
-              <div className={s.dossierTop}>
-                <div className={s.portraitFrame}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/img/hero/portrait-clean.png"
-                    alt="Portrait of Shashikanth H R"
-                    width="112"
-                    height="112"
-                  />
+            {/* Executive Identity & EU Hiring Card */}
+            <aside
+              className={s.dossierCard}
+              aria-label="Executive profile and work authorization"
+            >
+              <div className={s.dossierHeader}>
+                <div className={s.portraitBezel}>
+                  <div className={s.portraitInner}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/img/hero/portrait-clean.png"
+                      alt="Portrait of Shashikanth Hosur Ramegowda"
+                      width="96"
+                      height="96"
+                    />
+                  </div>
                 </div>
                 <div>
                   <p className={s.dossierName}>Shashikanth H R</p>
-                  <p className={s.dossierTitle}>
-                    Full-Stack &amp; AI Systems Engineer
+                  <p className={s.dossierRole}>
+                    Principal / Senior Full-Stack &amp; AI Engineer
                   </p>
-                  <span className={s.dossierTag}>10+ yrs · Enterprise &amp; Open Source</span>
+                  <p className={s.dossierLoc}>
+                    <Icon name="pin" size={12} />
+                    Vilnius, Lithuania (EU)
+                  </p>
                 </div>
               </div>
-              <div className={s.dossierList}>
-                <div className={s.dossierRow}>
-                  <span className={s.dossierKey}>Focus</span>
-                  <span className={s.dossierVal}>
-                    React, TypeScript, Node.js, Python, FastAPI, RAG
+
+              <div className={s.authBanner}>
+                <span className={s.authIcon}>
+                  <Icon name="shield" size={17} />
+                </span>
+                <p className={s.authText}>
+                  <strong>EU Work Ready — No Visa Sponsorship Needed:</strong>{" "}
+                  Valid Lithuanian Temporary Residence Permit (TRP) with
+                  full-time work authorization &amp; immediate availability.
+                </p>
+              </div>
+
+              <div className={s.dossierSpecs}>
+                <div className={s.specRow}>
+                  <span className={s.specKey}>AI Stack</span>
+                  <span className={s.specVal}>
+                    LangGraph, LangSmith, MCP, Hybrid RAG, Qdrant, FastAPI
                   </span>
                 </div>
-                <div className={s.dossierRow}>
-                  <span className={s.dossierKey}>Cloud</span>
-                  <span className={s.dossierVal}>
-                    AWS, Azure, Docker, Kubernetes, CI/CD
+                <div className={s.specRow}>
+                  <span className={s.specKey}>Full-Stack</span>
+                  <span className={s.specVal}>
+                    React, TypeScript, Micro-FE, Node.js, GraphQL, Kafka
                   </span>
                 </div>
-                <div className={s.dossierRow}>
-                  <span className={s.dossierKey}>Domains</span>
-                  <span className={s.dossierVal}>
-                    Healthcare, Energy, Banking, Insurance, Retail
+                <div className={s.specRow}>
+                  <span className={s.specKey}>Master’s</span>
+                  <span className={s.specVal}>
+                    M.Eng. Artificial Intelligence · VILNIUS TECH (2026–)
                   </span>
                 </div>
-                <div className={s.dossierRow}>
-                  <span className={s.dossierKey}>Live Build</span>
-                  <span className={s.dossierVal}>
-                    <a href="/tools/">ToolNest — 55 tools &amp; 20 labs ↗</a>
+                <div className={s.specRow}>
+                  <span className={s.specKey}>Open Proof</span>
+                  <span className={s.specVal}>
+                    <a href="/tools/">
+                      shashikant-hr.me/tools — 55 tools &amp; 20 labs ↗
+                    </a>
                   </span>
                 </div>
               </div>
             </aside>
           </div>
 
-          {/* Metrics Strip */}
-          <div className={s.metricsStrip} aria-label="Key career metrics">
-            {impactMetrics.map((metric) => (
-              <div key={metric.label} className={s.metricItem}>
-                <p className={s.metricValue}>
-                  {metric.value}
-                  {metric.suffix && <span>{metric.suffix}</span>}
+          {/* 4 Quantified Achievements */}
+          <div className={s.metricsGrid} aria-label="Quantified career impact">
+            {impactMetrics.map((m) => (
+              <article key={m.title} className={s.metricCard}>
+                <p className={s.metricNum}>
+                  {m.prefix && (
+                    <span className={s.metricAccent}>{m.prefix}</span>
+                  )}
+                  {m.value}
+                  {m.suffix && (
+                    <span className={s.metricAccent}>{m.suffix}</span>
+                  )}
                 </p>
-                <p className={s.metricLabel}>{metric.label}</p>
-              </div>
+                <h2 className={s.metricTitle}>{m.title}</h2>
+                <p className={s.metricDetail}>{m.detail}</p>
+              </article>
             ))}
           </div>
 
-          {/* Company Strip */}
-          <div className={s.companyStrip} aria-label="Organisations worked with">
-            <span className={s.companyLabel}>Experience across teams at</span>
-            <div className={s.companyNames}>
+          {/* Company Wordmarks */}
+          <div className={s.companyBar} aria-label="Organisations worked with">
+            <span className={s.companyCaption}>
+              9+ years delivering for global engineering organisations
+            </span>
+            <div className={s.companyLogos}>
               <span>Wipro · HARMAN</span>
-              <span className={s.ibm}>IBM</span>
+              <span className={s.ibmMark}>IBM</span>
               <span>Sonata Software</span>
               <span>Cryptograph</span>
-              <span className={s.theorem}>Theorem</span>
+              <span>Theorem</span>
             </div>
           </div>
         </section>
 
-        {/* 01 / Profile & Approach */}
-        <section id="about" className={s.section}>
-          <div className={`${s.container} ${s.aboutGrid}`}>
+        {/* 01 / Executive Profile & Engineering Pillars */}
+        <section id="about" className={s.section} data-reveal>
+          <div className={`${s.container} ${s.profileLayout}`}>
             <div>
               <p className={s.eyebrow}>
-                <span className={s.eyebrowNum}>01</span> / Profile
+                <span className={s.eyebrowIndex}>01</span> / Engineering Thesis
               </p>
               <h2 className={s.sectionHeading}>
-                Product thinking.
+                End-to-end ownership.
                 <br />
-                <em>Systems depth.</em>
+                <em>Production rigor.</em>
               </h2>
-              <div className={s.aboutNarrative}>
-                <p className={s.aboutLead}>
-                  I design and ship enterprise web applications that stay fast,
-                  readable, and dependable as teams and complexity grow.
+              <div className={s.profileProse}>
+                <p className={s.profileLead}>
+                  Modern software teams need engineers who bridge intuitive
+                  frontend architecture, resilient distributed backends, and
+                  measurable AI workflows without fragility.
                 </p>
                 <p>
-                  Over the past decade I’ve moved from hands-on backend and UI
-                  engineering to architecting micro-frontends, event-driven
-                  microservices, and mentoring cross-functional teams at Wipro
-                  (HARMAN), IBM, Sonata Software, and Theorem.
+                  Across nine-plus years at Wipro (HARMAN), IBM, Sonata
+                  Software, Cryptograph, and Theorem, I have owned systems from
+                  React Micro-Frontends and GraphQL/Kafka pipelines to Docker,
+                  Kubernetes, and Terraform deployments on AWS.
                 </p>
                 <p>
-                  My recent work brings Python, FastAPI, Pydantic, LangChain,
-                  and LangGraph into production workflows — focusing on grounded
-                  retrieval, explicit state control, and practical tooling that
-                  measurably speeds up real teams.
+                  Today I pair that systems foundation with applied Generative
+                  AI — building hybrid dense-and-keyword RAG pipelines on
+                  Qdrant, stateful multi-agent orchestration on LangGraph and
+                  MCP, multimodel COMET evaluation, and safety guardrails that
+                  keep enterprise AI trustworthy.
                 </p>
-              </div>
-              <div style={{ marginTop: "28px" }}>
-                <a href={`mailto:${contactInfo.email}`} className={s.inlineLink}>
-                  Start a conversation
-                  <Icon name="arrowUpRight" size={15} />
-                </a>
               </div>
             </div>
 
-            <div className={s.pillars}>
+            <div className={s.pillarList}>
               {engineeringPillars.map((pillar) => (
-                <div key={pillar.index} className={s.pillar}>
-                  <span className={s.pillarIndex}>{pillar.index}</span>
+                <article key={pillar.index} className={s.pillarItem}>
+                  <span className={s.pillarNum}>{pillar.index}</span>
                   <div>
-                    <div className={s.pillarHead}>
-                      <h3 className={s.pillarTitle}>{pillar.title}</h3>
-                      <span className={s.pillarMetric}>{pillar.metric}</span>
+                    <div className={s.pillarTop}>
+                      <h3 className={s.pillarHeading}>{pillar.title}</h3>
+                      <span className={s.pillarBadge}>{pillar.badge}</span>
                     </div>
-                    <p className={s.pillarText}>{pillar.text}</p>
+                    <p className={s.pillarBody}>{pillar.text}</p>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 02 / Selected Enterprise Work */}
-        <section id="work" className={`${s.section} ${s.sectionAlt}`}>
+        {/* 02 / Interactive Flagship System Blueprint Explorer */}
+        <section id="work" className={`${s.section} ${s.sectionAlt}`} data-reveal>
           <div className={s.container}>
             <div className={s.sectionHeader}>
               <div>
                 <p className={s.eyebrow}>
-                  <span className={s.eyebrowNum}>02</span> / Selected Work
+                  <span className={s.eyebrowIndex}>02</span> / Flagship
+                  Production Systems
                 </p>
                 <h2 className={s.sectionHeading}>
-                  Enterprise platforms.
+                  Interactive blueprints.
                   <br />
-                  <em>Built for scale.</em>
+                  <em>Verified outcomes.</em>
                 </h2>
               </div>
               <p className={s.sectionLead}>
-                Representative systems architected and delivered across
-                regulated, real-time, and high-throughput domains. Diagrams are
-                abstracted to respect client confidentiality.
+                Select any flagship engagement below and click through the
+                four-stage architecture blueprint to inspect request routing,
+                guardrails, and business impact.
               </p>
             </div>
 
-            <div className={s.filterBar} role="tablist" aria-label="Filter projects by domain">
-              {WORK_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={workFilter === f.id}
-                  id={`work-filter-${f.id}`}
-                  className={`${s.filterBtn} ${workFilter === f.id ? s.filterBtnActive : ""}`}
-                  onClick={() => setWorkFilter(f.id)}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-
-            <div className={s.workList}>
-              {filteredWork.map((project) => {
-                const origIndex = portfolioData.indexOf(project);
+            {/* 5 System Selector Tabs */}
+            <div
+              className={s.systemTabs}
+              role="tablist"
+              aria-label="Select flagship production system"
+            >
+              {flagshipSystems.map((sys, idx) => {
+                const isSelected = idx === selectedSystemIdx;
                 return (
-                  <article key={project.title} className={s.caseCard}>
-                    <ArchitectureDiagram index={origIndex} />
-                    <div className={s.caseBody}>
-                      <div className={s.caseMeta}>
-                        <span>{project.category}</span>
-                        <span className={s.caseDate}>{project.date}</span>
-                      </div>
-                      <h3 className={s.caseTitle}>{project.title}</h3>
-                      <p className={s.caseRole}>
-                        {project.role} · {project.client}
-                      </p>
-                      <p className={s.caseDesc}>{project.description[0]}</p>
-                      <div className={s.tagRow}>
-                        {project.tech.slice(0, 8).map((tech) => (
-                          <span key={tech} className={s.tag}>
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <div className={s.caseDetailsWrapper}>
-                        <details className={s.caseDetails}>
-                          <summary>
-                            <span>Architecture notes &amp; key outcomes</span>
-                            <span className={s.plusIcon} aria-hidden="true">+</span>
-                          </summary>
-                          <ul className={s.caseHighlights}>
-                            {project.highlights.map((h) => (
-                              <li key={h}>{h}</li>
-                            ))}
-                          </ul>
-                          <p className={s.ndaNote}>
-                            Source code and internal interfaces are confidential under client NDA.
-                          </p>
-                        </details>
-                      </div>
-                    </div>
-                  </article>
+                  <button
+                    key={sys.id}
+                    type="button"
+                    role="tab"
+                    id={`sys-tab-${sys.id}`}
+                    aria-selected={isSelected}
+                    className={`${s.systemTab} ${isSelected ? s.systemTabActive : ""}`}
+                    onClick={() => {
+                      setSelectedSystemIdx(idx);
+                      setActiveStage(0);
+                    }}
+                  >
+                    <span className={s.systemTabTop}>
+                      <span className={s.systemTabIdx}>{sys.index}</span>
+                      <span className={s.systemTabDomain}>{sys.client.split(" ")[0]}</span>
+                    </span>
+                    <span className={s.systemTabTitle}>{sys.title}</span>
+                  </button>
                 );
               })}
             </div>
+
+            {/* Active Blueprint Workspace */}
+            <article className={s.blueprintStage}>
+              <div className={s.blueprintLeft}>
+                <div className={s.blueprintBar}>
+                  <span className={s.blueprintLabel}>
+                    <strong>SYSTEM {currentSystem.index}</strong> · CLICK ANY
+                    NODE TO TRACE
+                  </span>
+                  <button
+                    type="button"
+                    id="blueprint-next-stage"
+                    className={s.stepAdvanceBtn}
+                    onClick={() => setActiveStage((st) => (st + 1) % 4)}
+                  >
+                    Step Flow ({activeStage + 1}/4)
+                    <Icon name="arrowRight" size={13} />
+                  </button>
+                </div>
+
+                <InteractiveBlueprintSvg
+                  system={currentSystem}
+                  activeStage={activeStage}
+                  onSelectStage={setActiveStage}
+                />
+
+                <div
+                  className={s.stageStepper}
+                  role="tablist"
+                  aria-label="Architecture pipeline stages"
+                >
+                  {currentSystem.flowSteps.map((st, idx) => (
+                    <button
+                      key={st.step}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === activeStage}
+                      className={`${s.stagePill} ${idx === activeStage ? s.stagePillActive : ""}`}
+                      onClick={() => setActiveStage(idx)}
+                    >
+                      <span className={s.stagePillNum}>STAGE {st.step}</span>
+                      <span className={s.stagePillName}>{st.node}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <div className={s.stageInspector}>
+                  <div className={s.inspectorHead}>
+                    <span className={s.inspectorTitle}>
+                      {currentStageData.step}. {currentStageData.node} —{" "}
+                      {currentStageData.sub}
+                    </span>
+                    <span className={s.inspectorProto}>
+                      {currentStageData.protocol}
+                    </span>
+                  </div>
+                  <p className={s.inspectorDetail}>{currentStageData.detail}</p>
+                </div>
+              </div>
+
+              <div className={s.blueprintRight}>
+                <div className={s.caseTopMeta}>
+                  <span className={s.caseDomain}>{currentSystem.category}</span>
+                  <span className={s.caseMetricBadge}>
+                    {currentSystem.metricBadge}
+                  </span>
+                </div>
+                <h3 className={s.caseHeading}>{currentSystem.title}</h3>
+                <p className={s.caseSubrole}>
+                  {currentSystem.role} · {currentSystem.client} (
+                  {currentSystem.date})
+                </p>
+                <p className={s.caseSummary}>{currentSystem.summary}</p>
+
+                <ul className={s.outcomeList}>
+                  {currentSystem.highlights.map((item) => (
+                    <li key={item}>
+                      <span className={s.outcomeBullet}>→</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className={s.chipRow}>
+                  {currentSystem.tech.map((t) => (
+                    <span key={t} className={s.chip}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
-        {/* 03 / Public Build — ToolNest */}
-        <section id="toolnest" className={s.section}>
-          <div className={`${s.container} ${s.toolnestWrap}`}>
-            <div className={s.toolnestCopy}>
-              <p className={s.eyebrow}>
-                <span className={s.eyebrowNum}>03</span> / Open Proof of Work
-              </p>
-              <h2 className={s.sectionHeading}>
-                Meet ToolNest.
-                <br />
-                <em>Built in the open.</em>
-              </h2>
-              <p>
-                Enterprise systems stay behind NDAs — ToolNest is where you can
-                inspect my engineering firsthand. A Vite + React 19 + TypeScript
-                Module Federation platform combining privacy-first browser
-                utilities with interactive AI, cloud, and backend learning labs.
-              </p>
-              <div className={s.toolnestStats}>
-                <div>
-                  <strong>55</strong>
-                  <span>Client-side tools</span>
-                </div>
-                <div>
-                  <strong>20</strong>
-                  <span>Interactive tracks</span>
-                </div>
-                <div>
-                  <strong>0</strong>
-                  <span>Server uploads</span>
-                </div>
+        {/* 03 / Open-Source Proof: ToolNest Ecosystem */}
+        <section id="toolnest" className={s.section} data-reveal>
+          <div className={s.container}>
+            <div className={s.toolnestHeaderGrid}>
+              <div>
+                <p className={s.eyebrow}>
+                  <span className={s.eyebrowIndex}>03</span> / Open-Source Proof
+                  of Craft
+                </p>
+                <h2 className={s.sectionHeading}>
+                  ToolNest platform.
+                  <br />
+                  <em>Inspectable in production.</em>
+                </h2>
+                <p className={s.sectionLead} style={{ marginTop: "16px" }}>
+                  Enterprise client code stays under NDA — so I engineered
+                  ToolNest in the open on this domain: a React 19, TypeScript
+                  5.7 &amp; Vite Module Federation platform with 55 browser
+                  tools and 20 interactive AI, Cloud, and Backend tracks.
+                </p>
               </div>
-              <div className={s.toolnestActions}>
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <a href="/tools/" className={s.btnPrimary}>
-                  Launch ToolNest
+                  Open ToolNest Hub
                   <Icon name="arrowUpRight" size={16} />
                 </a>
                 <a href="/tools/ai/" className={s.btnSecondary}>
@@ -756,64 +1112,137 @@ export default function Index() {
               </div>
             </div>
 
-            <div className={s.toolnestList}>
+            <div className={s.toolnestCards}>
               {toolnestShowcase.map((item) => (
-                <a key={item.code} href={item.href} className={s.toolnestRow}>
-                  <span className={s.toolnestCode}>{item.code}</span>
+                <a key={item.code} href={item.href} className={s.toolCard}>
                   <div>
+                    <div className={s.toolCardTop}>
+                      <span className={s.toolCode}>{item.code}</span>
+                      <span className={s.toolBadge}>{item.badge}</span>
+                    </div>
                     <h3>{item.title}</h3>
                     <p>{item.description}</p>
                   </div>
-                  <span className={s.toolnestArrow} aria-hidden="true">
-                    <Icon name="arrowUpRight" size={18} />
-                  </span>
+                  <div className={s.toolCardFooter}>
+                    <div className={s.toolMiniTags}>
+                      {item.highlights.map((h) => (
+                        <span key={h}>{h}</span>
+                      ))}
+                    </div>
+                    <span className={s.toolLaunch}>
+                      Explore
+                      <Icon name="arrowUpRight" size={15} />
+                    </span>
+                  </div>
                 </a>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 04 / Career Journey */}
-        <section id="experience" className={`${s.section} ${s.sectionAlt}`}>
-          <div className={`${s.container} ${s.careerLayout}`}>
-            <div className={s.careerAside}>
+        {/* 04 / Career Ledger, Education & EU Work Authorization */}
+        <section
+          id="experience"
+          className={`${s.section} ${s.sectionAlt}`}
+          data-reveal
+        >
+          <div className={`${s.container} ${s.experienceGrid}`}>
+            <div>
               <p className={s.eyebrow}>
-                <span className={s.eyebrowNum}>04</span> / Career Journey
+                <span className={s.eyebrowIndex}>04</span> / Career &amp;
+                Academic Foundation
               </p>
               <h2 className={s.sectionHeading}>
-                A decade of
+                Nine-plus years of
                 <br />
-                <em>steady growth.</em>
+                <em>progressive leadership.</em>
               </h2>
-              <p>
-                Progressive ownership across five companies — evolving from
-                building PHP &amp; Laravel products to leading enterprise
-                full-stack architecture and AI-enabled engineering workflows.
-              </p>
-              <div className={s.resumeCard}>
-                <span>Full Curriculum Vitae</span>
-                <p>
-                  Detailed project responsibilities, technology breakdown, and
-                  academic background in PDF format.
-                </p>
-                <a href={siteConfig.cvFile} download className={s.btnSecondary}>
-                  <Icon name="download" size={15} />
-                  Download résumé (PDF)
-                </a>
+
+              <div className={s.credStack}>
+                {/* Academic Credentials */}
+                <div className={s.credPanel}>
+                  <span className={s.credEyebrow}>Education</span>
+                  <div className={s.eduList}>
+                    {educationData.map((ed) => (
+                      <div key={ed.degree} className={s.eduItem}>
+                        <div className={s.eduTop}>
+                          <span>{ed.period}</span>
+                          <span className={s.eduStatus}>{ed.status}</span>
+                        </div>
+                        <p className={s.eduDegree}>{ed.degree}</p>
+                        <p className={s.eduSchool}>
+                          {ed.institution} · {ed.location}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* EU Work Authorization */}
+                <div className={s.credPanel}>
+                  <span className={s.credEyebrow}>
+                    European Work Authorization
+                  </span>
+                  <p
+                    style={{
+                      marginTop: "10px",
+                      fontSize: "14px",
+                      lineHeight: 1.6,
+                      color: "var(--ink-soft)",
+                    }}
+                  >
+                    {siteConfig.workAuthFull}
+                  </p>
+                </div>
+
+                {/* Languages & CV */}
+                <div className={s.credPanel}>
+                  <span className={s.credEyebrow}>Spoken Languages</span>
+                  <div className={s.langGrid}>
+                    {languagesData.map((l) => (
+                      <div key={l.language} className={s.langChip}>
+                        {l.language}
+                        <span>{l.level}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ marginTop: "18px" }}>
+                    <a
+                      href={siteConfig.cvFile}
+                      download
+                      className={s.btnSecondary}
+                      style={{ width: "100%" }}
+                    >
+                      <Icon name="download" size={15} />
+                      Download Full Résumé (PDF)
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className={s.ledger}>
+            <div className={s.timelineList}>
               {careerTimeline.map((job) => (
-                <article key={`${job.company}-${job.date}`} className={s.ledgerRow}>
-                  <div className={s.ledgerDate}>{job.date}</div>
+                <article
+                  key={`${job.company}-${job.date}`}
+                  className={s.timelineRow}
+                >
+                  <div className={s.timelineMeta}>
+                    <span>{job.date}</span>
+                    <span className={s.timelineLoc}>{job.location}</span>
+                  </div>
                   <div>
-                    <h3 className={s.ledgerRole}>{job.role}</h3>
-                    <p className={s.ledgerCompany}>{job.company}</p>
-                    <p className={s.ledgerDesc}>{job.description}</p>
-                    <div className={s.ledgerTags}>
-                      {job.tags.slice(0, 6).map((tag) => (
-                        <span key={tag} className={s.tag}>
+                    <div className={s.timelineRoleRow}>
+                      <h3 className={s.timelineRole}>{job.role}</h3>
+                      <span className={s.timelineHighlight}>
+                        {job.highlight}
+                      </span>
+                    </div>
+                    <p className={s.timelineCompany}>{job.company}</p>
+                    <p className={s.timelineDesc}>{job.description}</p>
+                    <div className={s.timelineTags}>
+                      {job.tags.map((tag) => (
+                        <span key={tag} className={s.chip}>
                           {tag}
                         </span>
                       ))}
@@ -825,122 +1254,152 @@ export default function Index() {
           </div>
         </section>
 
-        {/* 05 / Technical Stack */}
-        <section id="stack" className={s.section}>
+        {/* 05 / Technical Capabilities Matrix */}
+        <section id="stack" className={s.section} data-reveal>
           <div className={s.container}>
             <div className={s.sectionHeader}>
               <div>
                 <p className={s.eyebrow}>
-                  <span className={s.eyebrowNum}>05</span> / Technical Stack
+                  <span className={s.eyebrowIndex}>05</span> / Technical
+                  Capabilities
                 </p>
                 <h2 className={s.sectionHeading}>
-                  Core toolkit.
+                  Production stack.
                   <br />
-                  <em>Proven in production.</em>
+                  <em>Battle-tested depth.</em>
                 </h2>
               </div>
               <p className={s.sectionLead}>
-                A balanced stack spanning modern frontend interfaces, reliable
-                APIs, cloud infrastructure, and practical agentic AI workflows.
+                Filter across AI orchestration, micro-frontends, distributed
+                data/streaming, and cloud infrastructure to review core
+                competencies.
               </p>
             </div>
 
-            <div className={s.filterBar} role="tablist" aria-label="Highlight stack domain">
-              {[
-                ["all", "All Domains"],
-                ["frontend", "Frontend"],
-                ["backend", "Backend & Data"],
-                ["cloud", "Cloud & DevOps"],
-                ["ai", "AI & Agents"],
-              ].map(([id, label]) => (
+            <div
+              className={s.filterPills}
+              role="tablist"
+              aria-label="Filter technical capabilities"
+            >
+              {MATRIX_FILTERS.map((f) => (
                 <button
-                  key={id}
+                  key={f.id}
                   type="button"
                   role="tab"
-                  aria-selected={stackFilter === id}
-                  id={`stack-filter-${id}`}
-                  className={`${s.filterBtn} ${stackFilter === id ? s.filterBtnActive : ""}`}
-                  onClick={() => setStackFilter(id)}
+                  id={`matrix-filter-${f.id}`}
+                  aria-selected={matrixFilter === f.id}
+                  className={`${s.filterPill} ${matrixFilter === f.id ? s.filterPillActive : ""}`}
+                  onClick={() => setMatrixFilter(f.id)}
                 >
-                  {label}
+                  {f.label}
                 </button>
               ))}
             </div>
 
-            <div className={s.stackGrid}>
-              {techStack.map((group, index) => {
-                const isDim =
-                  highlightedCategories !== null &&
-                  !highlightedCategories.includes(group.category);
+            <div className={s.matrixGrid}>
+              {techStack.map((group, idx) => {
+                const dimmed =
+                  matrixFilter !== "all" && group.domain !== matrixFilter;
                 return (
-                  <div
+                  <article
                     key={group.category}
-                    className={`${s.stackGroup} ${isDim ? s.stackGroupDim : ""}`}
+                    className={`${s.matrixCard} ${dimmed ? s.matrixCardDim : ""}`}
                   >
-                    <span className={s.stackNum}>
-                      {String(index + 1).padStart(2, "0")} /
+                    <span className={s.matrixIdx}>
+                      {String(idx + 1).padStart(2, "0")} /
                     </span>
-                    <h3 className={s.stackTitle}>{group.category}</h3>
-                    <p className={s.stackItems}>{group.items.join(" · ")}</p>
-                  </div>
+                    <h3 className={s.matrixTitle}>{group.category}</h3>
+                    <div className={s.skillChips}>
+                      {group.items.map((item) => (
+                        <span key={item} className={s.skillChip}>
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* 06 / Contact */}
-        <section id="contact" className={`${s.contactSection} ${s.sectionAlt}`}>
-          <div className={`${s.container} ${s.contactGrid}`}>
-            <div>
-              <p className={s.eyebrow}>
-                <span className={s.eyebrowNum}>06</span> / Contact
-              </p>
-              <h2 className={s.contactHeading}>
-                Let’s build something
-                <br />
-                <em>worth shipping.</em>
-              </h2>
-              <p className={s.contactSub}>
-                Open to senior, staff, and principal full-stack or applied AI
-                engineering roles, architecture collaborations, and thoughtful
-                product conversations.
-              </p>
-            </div>
-
-            <div className={s.contactPanel}>
-              <span className={s.contactEmailLabel}>Direct email</span>
-              <a
-                href={`mailto:${contactInfo.email}`}
-                className={s.contactEmailValue}
-              >
-                {contactInfo.email}
-              </a>
-              <div className={s.contactActions}>
-                <a href={`mailto:${contactInfo.email}`} className={s.btnPrimary}>
-                  <Icon name="mail" size={15} />
-                  Send email
-                </a>
-                <button
-                  type="button"
-                  id="copy-email-btn"
-                  onClick={copyEmail}
-                  className={`${s.copyBtn} ${copied ? s.copyBtnDone : ""}`}
-                >
-                  <Icon name={copied ? "check" : "copy"} size={14} />
-                  {copied ? "Copied" : "Copy address"}
-                </button>
+        {/* 06 / Executive Contact & Hiring Hub */}
+        <section
+          id="contact"
+          className={`${s.contactWrap} ${s.sectionAlt}`}
+          data-reveal
+        >
+          <div className={s.container}>
+            <div className={s.contactBox}>
+              <div>
+                <p className={s.eyebrow}>
+                  <span className={s.eyebrowIndex}>06</span> / Hiring &amp;
+                  Collaboration
+                </p>
+                <h2 className={s.contactHeading}>
+                  Ready to ship
+                  <br />
+                  <em>what’s next.</em>
+                </h2>
+                <p className={s.contactLead}>
+                  Open to Senior, Staff, and Principal Full-Stack or AI
+                  Engineering opportunities across Europe and remote-first
+                  engineering teams.
+                </p>
+                <div className={s.hiringFacts}>
+                  <span className={s.hiringFact}>Vilnius, Lithuania (EU)</span>
+                  <span className={s.hiringFact}>
+                    Valid TRP · No Sponsorship Needed
+                  </span>
+                  <span className={s.hiringFact}>Immediate Availability</span>
+                </div>
               </div>
-              <div className={s.contactSocials}>
-                <ExternalLink href={siteConfig.socialLinks.github}>
-                  GitHub ↗
-                </ExternalLink>
-                <ExternalLink href={siteConfig.socialLinks.linkedin}>
-                  LinkedIn ↗
-                </ExternalLink>
-                <a href={siteConfig.cvFile} download>
-                  Résumé PDF ↓
+
+              <div className={s.contactChannels}>
+                <span className={s.channelLabel}>Direct Contact</span>
+                <a
+                  href={`mailto:${contactInfo.email}`}
+                  className={s.channelEmail}
+                >
+                  {contactInfo.email}
                 </a>
+                <a href={contactInfo.phoneHref} className={s.channelPhone}>
+                  {contactInfo.phone} · Vilnius, Lithuania
+                </a>
+
+                <div className={s.channelBtns}>
+                  <a
+                    href={`mailto:${contactInfo.email}`}
+                    className={s.btnPrimary}
+                  >
+                    <Icon name="mail" size={15} />
+                    Send Email
+                  </a>
+                  <button
+                    type="button"
+                    id="contact-copy-email"
+                    className={s.btnSecondary}
+                    onClick={() => copyValue(contactInfo.email, "contactEmail")}
+                  >
+                    <Icon
+                      name={copiedField === "contactEmail" ? "check" : "copy"}
+                      size={14}
+                    />
+                    {copiedField === "contactEmail" ? "Copied" : "Copy Email"}
+                  </button>
+                </div>
+
+                <div className={s.channelLinks}>
+                  <ExternalLink href={siteConfig.socialLinks.linkedin}>
+                    LinkedIn ↗
+                  </ExternalLink>
+                  <ExternalLink href={siteConfig.socialLinks.github}>
+                    GitHub ↗
+                  </ExternalLink>
+                  <a href={siteConfig.cvFile} download>
+                    Résumé PDF ↓
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -949,20 +1408,25 @@ export default function Index() {
 
       <footer className={s.footer}>
         <div className={`${s.container} ${s.footerInner}`}>
-          <a href="#home" className={s.brandMark} aria-label="Back to top">
-            shashikanth<span>.</span>
+          <a href="#home" className={s.brand} aria-label="Back to top">
+            <span className={s.brandMonogram}>
+              S<span>.</span>
+            </span>
+            <span className={s.brandName}>Shashikanth Hosur Ramegowda</span>
           </a>
           <p className={s.footerCopy}>
-            © {new Date().getFullYear()} Shashikanth H R
+            © {new Date().getFullYear()} Shashikanth H R · Vilnius, Lithuania
           </p>
-          <div className={s.footerLinks}>
+          <div className={s.footerNav}>
             <a href="#home">Top</a>
             <a href="/tools/">ToolNest</a>
-            <ExternalLink href={siteConfig.socialLinks.github}>
-              GitHub
-            </ExternalLink>
+            <a href="/tools/ai/">AI Atlas</a>
+            <a href="/tools/cloud/">Cloud Lab</a>
             <ExternalLink href={siteConfig.socialLinks.linkedin}>
               LinkedIn
+            </ExternalLink>
+            <ExternalLink href={siteConfig.socialLinks.github}>
+              GitHub
             </ExternalLink>
             <a href={siteConfig.cvFile} download>
               Résumé
@@ -970,6 +1434,70 @@ export default function Index() {
           </div>
         </div>
       </footer>
+
+      {/* ⌘K / Ctrl+K Quick Command Palette */}
+      {cmdOpen && (
+        <div
+          className={s.cmdOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Quick navigation and actions"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setCmdOpen(false);
+          }}
+        >
+          <div className={s.cmdDialog}>
+            <div className={s.cmdSearchRow}>
+              <Icon name="search" size={17} />
+              <input
+                ref={cmdInputRef}
+                id="cmd-palette-input"
+                type="text"
+                className={s.cmdSearchInput}
+                placeholder="Jump to systems, download résumé, copy email, launch AI Atlas..."
+                value={cmdQuery}
+                onChange={(e) => {
+                  setCmdQuery(e.target.value);
+                  setCmdCursor(0);
+                }}
+                onKeyDown={onCmdKeyDown}
+              />
+              <kbd className={s.kbd}>ESC</kbd>
+            </div>
+
+            <div className={s.cmdList} role="listbox">
+              {filteredCommands.length === 0 ? (
+                <p className={s.cmdEmpty}>
+                  No matching commands for “{cmdQuery}”
+                </p>
+              ) : (
+                filteredCommands.map((cmd, idx) => (
+                  <button
+                    key={cmd.id}
+                    type="button"
+                    role="option"
+                    aria-selected={idx === cmdCursor}
+                    className={`${s.cmdItem} ${idx === cmdCursor ? s.cmdItemActive : ""}`}
+                    onMouseEnter={() => setCmdCursor(idx)}
+                    onClick={cmd.run}
+                  >
+                    <span className={s.cmdItemLeft}>
+                      <span className={s.cmdItemGroup}>{cmd.group}</span>
+                      <span className={s.cmdItemLabel}>{cmd.label}</span>
+                    </span>
+                    <span className={s.cmdItemHint}>{cmd.hint}</span>
+                  </button>
+                ))
+              )}
+            </div>
+
+            <div className={s.cmdFooter}>
+              <span>↑↓ to navigate · ↵ to select</span>
+              <span>Shashikanth H R · Portfolio Command Menu</span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
