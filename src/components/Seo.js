@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { homeData, siteConfig } from "../constants";
+import { contactInfo, educationData, homeData, siteConfig } from "../constants";
 
 const Seo = ({ title, description, path, noindex = false }) => {
   const url = `${siteConfig.siteUrl}${path}`;
@@ -14,23 +14,34 @@ const Seo = ({ title, description, path, noindex = false }) => {
     description: homeData.bio,
     url: siteConfig.siteUrl,
     image,
+    email: `mailto:${contactInfo.email}`,
+    telephone: contactInfo.phone,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Vilnius",
+      addressCountry: "LT",
+    },
+    alumniOf: educationData.map((ed) => ({
+      "@type": "CollegeOrUniversity",
+      name: ed.institution,
+    })),
     sameAs: [
       siteConfig.socialLinks.linkedin,
       siteConfig.socialLinks.github,
     ].filter(Boolean),
     knowsAbout: [
-      "Full-Stack Engineering",
-      "React.js",
-      "Node.js",
-      "TypeScript",
-      "Python",
-      "FastAPI",
-      "Retrieval-Augmented Generation",
-      "LangGraph",
+      "Full-Stack Software Engineering",
+      "Generative AI & Multi-Agent Orchestration",
+      "LangGraph & LangSmith",
+      "Model Context Protocol (MCP)",
+      "Hybrid Retrieval-Augmented Generation (RAG)",
+      "Qdrant Vector Search",
+      "React.js & TypeScript",
       "Micro-Frontend Architecture",
-      "Docker",
-      "Kubernetes",
-      "AWS",
+      "Node.js & GraphQL",
+      "Python, FastAPI & Pydantic",
+      "Apache Kafka & Event-Driven Microservices",
+      "AWS, Docker, Kubernetes & Terraform",
     ],
   };
 
@@ -38,7 +49,7 @@ const Seo = ({ title, description, path, noindex = false }) => {
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="theme-color" content="#0e1110" />
+      <meta name="theme-color" content="#0b0d0c" />
       <meta
         name="robots"
         content={noindex ? "noindex, follow" : "index, follow"}
