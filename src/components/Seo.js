@@ -18,13 +18,27 @@ const Seo = ({ title, description, path, noindex = false }) => {
       siteConfig.socialLinks.linkedin,
       siteConfig.socialLinks.github,
     ].filter(Boolean),
+    knowsAbout: [
+      "Full-Stack Engineering",
+      "React.js",
+      "Node.js",
+      "TypeScript",
+      "Python",
+      "FastAPI",
+      "Retrieval-Augmented Generation",
+      "LangGraph",
+      "Micro-Frontend Architecture",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+    ],
   };
 
   return (
     <Head>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="theme-color" content="#111815" />
+      <meta name="theme-color" content="#0e1110" />
       <meta
         name="robots"
         content={noindex ? "noindex, follow" : "index, follow"}
