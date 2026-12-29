@@ -1,89 +1,69 @@
-# Shashikanth H R — Personal Portfolio
+# Shashikanth Hosur Ramegowda — Engineering Portfolio & ToolNest Platform
 
-A personal portfolio website for **Shashikanth H R**, Principal Engineer with 12+ years of experience in full-stack development, systems architecture, and engineering leadership.
+Live production deployment: **[shashikant-hr.me](https://shashikant-hr.me)** · Open-source platform: **[shashikant-hr.me/tools/](https://shashikant-hr.me/tools/)**
 
-Live site: [shashikant-hr.me](https://shashikant-hr.me)
+This repository hosts two independently built frontend systems assembled into a single static GitHub Pages deployment:
 
-## Tech Stack
-
-| Layer        | Technology                                                   |
-| ------------ | ------------------------------------------------------------ |
-| Framework    | [Next.js](https://nextjs.org/) 12                            |
-| UI Library   | [React](https://reactjs.org/) 18                             |
-| Styling      | CSS (custom + plugins)                                       |
-| Animations   | [WOW.js](https://wowjs.uk/)                                  |
-| Slider       | [Swiper](https://swiperjs.com/) 8                            |
-| Counter      | [react-countup](https://github.com/glennreyes/react-countup) |
-| Contact Form | [EmailJS](https://www.emailjs.com/)                          |
-| Deployment   | GitHub Pages (static export)                                 |
+1. **Executive Engineering Portfolio (`/`)** — Interactive systems showcase, 4-stage architecture blueprint tracer, `⌘K` command menu, open-source AI repository index, and hiring dossier for **Shashikanth H R** (*Senior Full-Stack & AI Engineer · Vilnius, Lithuania*).
+2. **ToolNest Platform (`/tools/`)** — A privacy-first micro-frontend browser utility suite (**55 client-side tools**) combined with **20 interactive AI, Cloud, and Backend engineering tracks** (**AI Atlas**, **Cloud Lab**, and **Learning Portal**).
 
 ---
 
-## Getting Started
+## Architecture Overview
 
-### Prerequisites
-
-- Node.js >= 16
-- npm or yarn
-
-### Installation
-
-```bash
-git clone https://github.com/shashikanth077/shashikanth077.github.io.git
-cd shashikanth077.github.io
-npm install
-```
-
-### Development
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build & Export (Static)
-
-```bash
-npm run export
-```
-
-This runs `next build && next export` and outputs a static site to the `out/` directory, ready for GitHub Pages deployment.
+| Surface | Stack | Highlights |
+| --- | --- | --- |
+| **Portfolio (`/`)** | Next.js (Static Export), React 18, CSS Modules | Dual-theme **Warm Obsidian / Archival Ivory** token system, interactive 5-system SVG architecture flow tracer, `⌘K` keyboard command palette, JSON-LD `Person` schema, custom `1200×630` Open Graph card, branded `404` route |
+| **ToolNest Shell (`/tools/`)** | Vite 7.3, React 19, TypeScript 5.7 (`strict`, `noUncheckedIndexedAccess`), Module Federation | Host shell coordinating 4 federated remotes (`utility-tools`, `pdf-tools`, `image-tools`, `media-tools`) with zero backend uploads |
+| **AI Atlas (`/tools/ai/`)** | Deterministic Python/NumPy output runner + custom SVG/Canvas diagrams | 17 live interactive tracks (*Python, Maths, NumPy, ML, Neural Networks, NLP, RL, CV, Speech, GenAI, Agentic AI, Building with Claude, LangChain/LangGraph/RAG, and a live Fraud Detection simulator*) |
+| **Cloud Lab (`/tools/cloud/`)** | Interactive architecture grid & policy engines | 82-concept AWS track featuring 6-stage architecture evolution maps, live IAM policy evaluator, VPC CIDR subnet planner, and auto-scaling simulator |
+| **SEO Prerender Pipeline** | `tools/scripts/postbuild.mjs` | Assembles all federated remotes into `out/tools/`, prerenders metadata & `SoftwareApplication` JSON-LD across 75+ routes, and synchronizes `sitemap.xml` |
 
 ---
 
-## Project Structure
+## Repository Layout
 
-```
-├── pages/               # Next.js pages (index, dark mode variant)
-├── public/
-│   ├── css/             # Global stylesheets and fonts
-│   └── img/             # All images (hero, about, portfolio, etc.)
+```text
+├── pages/                  # Next.js portfolio entry (_document, _app, index, 404)
 ├── src/
-│   ├── components/      # Sections: Home, About, Skills, Portfolio…
-│   ├── layouts/         # Header, Footer, Mobile nav, Preloader…
-│   └── utilits.js       # Shared utility functions
-└── styles/
-    └── globals.css      # Global CSS overrides
+│   ├── components/Seo.js   # Open Graph, Twitter Card & Schema.org Person JSON-LD
+│   └── constants.js        # Structured flagship blueprints, OSS repos, metrics & FAQ
+├── styles/
+│   ├── base.css            # Dual-theme design tokens (Warm Obsidian & Archival Ivory)
+│   └── Portfolio.module.css# Component styles, interactive SVG animations & command menu
+├── public/                 # Cleaned portrait, 1200×630 OG card, SVG/PNG icons & CV PDF
+└── tools/                  # Federated ToolNest platform (apps/*, libs/*, scripts/*)
 ```
-
-### Key Sections
-
-- **Home** — Hero banner with name, title, and CTA
-- **About** — Bio, experience, and downloadable CV
-- **Skills** — Technical skills with progress bars
-- **Portfolio** — Project showcase with detail popups
-- **Services** — Service offerings
-- **Process** — Work process / methodology
-- **Counter** — Stats (years of experience, projects, etc.)
-- **Contact** — EmailJS-powered contact form
-
-## Customization
-
-All personal data (name, bio, images, project details, skills, etc.) is defined directly inside each component file under `src/components/`. Update the data objects at the top of each component to personalize the content.
 
 ---
 
-## License
+## Local Development & Verification
 
-This project is for personal portfolio use. All rights reserved by Shashikanth H R.
+### 1. Portfolio (Root)
+
+```bash
+npm ci
+npm run dev      # http://localhost:3000
+npm run export   # Static export -> out/
+```
+
+### 2. ToolNest Platform (`tools/`)
+
+Requires Node.js `>= 22.12`:
+
+```bash
+cd tools
+npm ci
+npm run typecheck
+npm test         # Prerender metadata regression tests + diagram/formula validation
+npm run build    # Builds remotes + shell and prerenders into ../out/tools/
+```
+
+> **Build order note:** `npm run export` at the root rewrites `out/` cleanly, so always run the root portfolio export **before** `cd tools && npm run build` (enforced automatically in `.github/workflows/deploy.yml`).
+
+---
+
+## Author
+
+**Shashikanth Hosur Ramegowda** — Senior Full-Stack & AI Engineer  
+Vilnius, Lithuania · [shashikant-hr.me](https://shashikant-hr.me) · [LinkedIn](https://www.linkedin.com/in/shashikanth-hr/) · [GitHub](https://github.com/shashikanth077)

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { TOOLKIT_META, groupByToolkit, routerPath } from "@devtools/tools-core";
+import { TOOLKIT_META, brand, groupByToolkit, routerPath } from "@devtools/tools-core";
 import { toggleSidebar, type AppDispatch } from "../store.js";
 import { ToolSearch } from "./ToolSearch.js";
 
@@ -73,6 +73,9 @@ export function MobileMenu({ open }: { open: boolean }) {
         <NavLink to="/resources" className="mobileMenu__resources" onClick={() => dispatch(toggleSidebar(false))}>
           <span aria-hidden="true">✦</span> Resource pool <span aria-hidden="true">↗</span>
         </NavLink>
+        <a href={brand.portfolioUrl} className="mobileMenu__resources">
+          <span aria-hidden="true">◈</span> Portfolio — {brand.authorShortName} <span aria-hidden="true">↗</span>
+        </a>
         {TOOLKIT_MENUS.map(([toolkit, categories]) => (
           <section className={`mobileMenu__toolkit tk-${toolkit}`} key={toolkit}>
             <h2 className="mobileMenu__toolkitTitle">

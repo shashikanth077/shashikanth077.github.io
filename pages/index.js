@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import Head from "next/head";
 import Seo from "../src/components/Seo";
 import {
   siteConfig,
@@ -8,10 +7,12 @@ import {
   engineeringPillars,
   flagshipSystems,
   toolnestShowcase,
+  openSourceRepos,
   careerTimeline,
   educationData,
   languagesData,
   techStack,
+  executiveFaq,
 } from "../src/constants";
 import s from "../styles/Portfolio.module.css";
 
@@ -313,6 +314,7 @@ export default function Index() {
   const [selectedSystemIdx, setSelectedSystemIdx] = useState(0);
   const [activeStage, setActiveStage] = useState(0);
   const [matrixFilter, setMatrixFilter] = useState("all");
+  const [openFaqId, setOpenFaqId] = useState("cost-cut");
 
   const [copiedField, setCopiedField] = useState("");
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -441,9 +443,16 @@ export default function Index() {
       {
         id: "nav-toolnest",
         group: "Section",
-        label: "ToolNest Open-Source Ecosystem (55 Tools & 20 Labs)",
+        label: "ToolNest Live Ecosystem (55 Tools & 20 Labs)",
         hint: "#toolnest",
         run: () => jumpTo("#toolnest"),
+      },
+      {
+        id: "nav-oss",
+        group: "Code",
+        label: "Public GitHub AI Repos (DevFlowAI, Bedrock RAG, Multimodal)",
+        hint: "#oss-repos",
+        run: () => jumpTo("#oss-repos"),
       },
       {
         id: "nav-experience",
@@ -462,7 +471,7 @@ export default function Index() {
       {
         id: "nav-contact",
         group: "Section",
-        label: "Hiring & Direct Contact Details",
+        label: "Technical Q&A Brief & Direct Hiring Contact",
         hint: "#contact",
         run: () => jumpTo("#contact"),
       },
@@ -605,9 +614,6 @@ export default function Index() {
         description={siteConfig.description}
         path="/"
       />
-      <Head>
-        <link rel="icon" href="/img/logo/fevicon.png" />
-      </Head>
 
       <a className={s.skip} href="#main">
         Skip to content
@@ -1137,6 +1143,61 @@ export default function Index() {
                 </a>
               ))}
             </div>
+
+            {/* Public GitHub AI & Full-Stack Repositories */}
+            <div id="oss-repos" className={s.ossBlock}>
+              <div className={s.ossHeader}>
+                <div>
+                  <span className={s.ossEyebrow}>
+                    Inspectable Source Code · Python, LangGraph, FastAPI &amp; AWS
+                  </span>
+                  <h3 className={s.ossHeading}>
+                    Public AI &amp; Systems Repositories
+                  </h3>
+                </div>
+                <ExternalLink
+                  href={`${siteConfig.socialLinks.github}?tab=repositories`}
+                  className={s.btnGhost}
+                >
+                  <Icon name="github" size={14} />
+                  View All Repositories
+                  <Icon name="arrowUpRight" size={13} />
+                </ExternalLink>
+              </div>
+
+              <div className={s.ossGrid}>
+                {openSourceRepos.map((repo) => (
+                  <ExternalLink
+                    key={repo.name}
+                    href={repo.url}
+                    className={s.ossCard}
+                  >
+                    <div>
+                      <div className={s.ossCardTop}>
+                        <span className={s.ossLang}>{repo.lang}</span>
+                        <span className={s.ossBadge}>{repo.badge}</span>
+                      </div>
+                      <h4 className={s.ossName}>
+                        <Icon name="github" size={15} />
+                        {repo.name}
+                      </h4>
+                      <p className={s.ossDesc}>{repo.description}</p>
+                    </div>
+                    <div className={s.ossFooter}>
+                      <div className={s.toolMiniTags}>
+                        {repo.tags.slice(0, 3).map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                      <span className={s.toolLaunch}>
+                        Source
+                        <Icon name="arrowUpRight" size={14} />
+                      </span>
+                    </div>
+                  </ExternalLink>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -1330,11 +1391,69 @@ export default function Index() {
           data-reveal
         >
           <div className={s.container}>
+            {/* Interactive Technical & Hiring Q&A Brief */}
+            <div className={s.faqBlock}>
+              <div className={s.faqLayout}>
+                <div>
+                  <p className={s.eyebrow}>
+                    <span className={s.eyebrowIndex}>06</span> / Technical &amp;
+                    Hiring Brief
+                  </p>
+                  <h2 className={s.sectionHeading}>
+                    Architecture &amp; role fit.
+                    <br />
+                    <em>Answered upfront.</em>
+                  </h2>
+                  <p className={s.sectionLead} style={{ marginTop: "14px" }}>
+                    Concise answers to the architecture, AI evaluation, and
+                    European mobility questions hiring managers and principal
+                    interviewers ask first.
+                  </p>
+                </div>
+
+                <div className={s.faqList}>
+                  {executiveFaq.map((item) => {
+                    const isOpen = openFaqId === item.id;
+                    return (
+                      <div
+                        key={item.id}
+                        className={`${s.faqItem} ${isOpen ? s.faqItemOpen : ""}`}
+                      >
+                        <button
+                          type="button"
+                          id={`faq-btn-${item.id}`}
+                          className={s.faqTrigger}
+                          aria-expanded={isOpen}
+                          onClick={() =>
+                            setOpenFaqId((cur) =>
+                              cur === item.id ? "" : item.id,
+                            )
+                          }
+                        >
+                          <span className={s.faqTriggerLeft}>
+                            <span className={s.faqTag}>{item.tag}</span>
+                            <span className={s.faqQuestion}>
+                              {item.question}
+                            </span>
+                          </span>
+                          <span className={s.faqPlus} aria-hidden="true">
+                            +
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <p className={s.faqAnswer}>{item.answer}</p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
             <div className={s.contactBox}>
               <div>
                 <p className={s.eyebrow}>
-                  <span className={s.eyebrowIndex}>06</span> / Hiring &amp;
-                  Collaboration
+                  <span className={s.eyebrowIndex}>07</span> / Direct Outreach
                 </p>
                 <h2 className={s.contactHeading}>
                   Ready to ship
