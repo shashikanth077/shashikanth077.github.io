@@ -139,7 +139,7 @@ export function Header() {
       <div className="shell-header__spacer" />
 
       <a className="shell-header__link" href={brand.portfolioUrl}>
-        Portfolio
+        Portfolio ↗
       </a>
       <button className="dt-btn dt-btn--quiet" type="button" onClick={cycleTheme}>
         {THEME_LABEL[theme]}

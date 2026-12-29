@@ -1,14 +1,9 @@
 import { brand } from "@devtools/tools-core";
 
 /**
- * Deliberately the same voice as the portfolio's Copyright.js — "Developed by
- * {name} © {year}" — so the two sites read as one person's work rather than
- * two unrelated products. The header is where this platform gets its own
- * identity; the footer is where it hands credit back to the portfolio.
- *
- * Kept to the same two links as the portfolio footer (nothing here is a real
- * distinct destination beyond the tools themselves, so a footer sitemap of
- * links that all resolve to the same home page would be padding, not navigation).
+ * Connects every prerendered ToolNest, AI Atlas, Cloud Lab, and Handbook page
+ * back to the main engineering portfolio so organic visitors can inspect the
+ * author's broader systems work, GitHub repositories, and hiring profile.
  */
 export function Footer() {
   const year = new Date().getFullYear();
@@ -17,15 +12,18 @@ export function Footer() {
     <footer className="shell-footer">
       <div className="shell-footer__row">
         <p className="shell-footer__credit">
-          Developed by{" "}
-          <a href={brand.linkedinUrl} target="_blank" rel="noreferrer">
+          Engineered by{" "}
+          <a href={brand.portfolioUrl}>
             {brand.authorName}
           </a>{" "}
-          © {year}
+          · {brand.authorRole} © {year}
         </p>
 
-        <nav className="shell-footer__links" aria-label="Footer">
-          <a href={brand.portfolioUrl}>Portfolio</a>
+        <nav className="shell-footer__links" aria-label="Author and portfolio links">
+          <a href={brand.portfolioUrl}>Portfolio &amp; Hire ↗</a>
+          <a href={brand.githubUrl} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
           <a href={brand.linkedinUrl} target="_blank" rel="noreferrer">
             LinkedIn
           </a>

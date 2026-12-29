@@ -16,7 +16,7 @@ export const siteConfig = {
   experienceYears: "9+",
   description:
     "Senior Full-Stack & AI Engineer with 9+ years of experience building scalable enterprise applications and production GenAI systems across healthcare, energy, banking, insurance, and retail. Expert in React, TypeScript, Node.js, Python, FastAPI, Hybrid RAG, LangGraph, MCP, Qdrant, and AWS/Kubernetes. Based in Vilnius, Lithuania with full work authorization.",
-  ogImage: "/img/hero/portrait-clean.png",
+  ogImage: "/img/og-card.png",
   socialLinks: {
     linkedin: "https://www.linkedin.com/in/shashikanth-hr/",
     github: "https://github.com/shashikanth077",
@@ -661,5 +661,107 @@ export const techStack = [
       "Agile / Scrum Leadership",
       "Code Reviews & Mentoring",
     ],
+  },
+];
+
+// ===== Public GitHub Source Repositories (Inspectable Code) =====
+export const openSourceRepos = [
+  {
+    name: "DevFlowAI",
+    lang: "Python · LangGraph",
+    badge: "9-Agent StateGraph · Docker",
+    description:
+      "Autonomous multi-agent software engineering platform: 9 specialized AI agents orchestrated by a LangGraph StateGraph analyze requirements, inspect repositories, author code, and run tests in an isolated Docker sandbox.",
+    tags: ["LangGraph", "MCP", "Multi-Agent", "Docker Sandbox", "Python"],
+    url: "https://github.com/shashikanth077/DevFlowAI",
+  },
+  {
+    name: "smartpdf-bedrock-assistant",
+    lang: "Python · FastAPI · AWS",
+    badge: "Amazon Bedrock RAG",
+    description:
+      "Cloud-native PDF intelligence assistant built with React, Python FastAPI, Amazon S3/EC2, and Amazon Bedrock — delivering natural-language Q&A grounded in uploaded documents with inline source citations.",
+    tags: ["Amazon Bedrock", "FastAPI", "RAG", "React", "AWS S3"],
+    url: "https://github.com/shashikanth077/smartpdf-bedrock-assistant",
+  },
+  {
+    name: "multimodal-privacy-detection",
+    lang: "Python · Multimodal AI",
+    badge: "Policy Guardrails & PII",
+    description:
+      "Multimodal privacy risk framework analyzing both text and images to detect sensitive disclosures, track cumulative cross-post leakage, and apply policy-constrained rules for explainable risk scoring.",
+    tags: ["Multimodal AI", "PII Detection", "Policy Engine", "Explainable AI"],
+    url: "https://github.com/shashikanth077/multimodal-privacy-detection",
+  },
+  {
+    name: "AI-chat-application",
+    lang: "TypeScript · FastAPI",
+    badge: "Streaming RAG Workspace",
+    description:
+      "Full-stack conversational RAG workspace streaming responses from a Python FastAPI + SQLAlchemy backend to a React + TypeScript UI with persistent threads and vector-cited document answers.",
+    tags: ["React", "TypeScript", "FastAPI", "Vector DB", "Streaming"],
+    url: "https://github.com/shashikanth077/AI-chat-application",
+  },
+  {
+    name: "Transformers-NLP",
+    lang: "Python · PyTorch",
+    badge: "10-Model NLP Benchmark",
+    description:
+      "Experimental NLP architecture study benchmarking 10 sentiment classifiers side by side — comparing classical TF-IDF baselines, a custom BiLSTM, and three fine-tuned Transformer models.",
+    tags: ["PyTorch", "Transformers", "BiLSTM", "NLP Evaluation"],
+    url: "https://github.com/shashikanth077/Transformers-NLP",
+  },
+  {
+    name: "adult-income-ml-pipeline",
+    lang: "Python · scikit-learn",
+    badge: "Leak-Free ML & Fairness",
+    description:
+      "Rigorous, leak-free tabular ML pipeline demonstrating data hygiene, documented feature engineering, cross-validated model comparison, single held-out testing, fairness auditing, and experiment logging.",
+    tags: ["scikit-learn", "Fairness Audit", "Cross-Validation", "MLOps Hygiene"],
+    url: "https://github.com/shashikanth077/adult-income-ml-pipeline",
+  },
+];
+
+// ===== Executive Technical & Hiring Q&A Brief =====
+export const executiveFaq = [
+  {
+    id: "cost-cut",
+    question:
+      "How did the LangGraph + MCP platform reduce enterprise translation spend by ~80%?",
+    tag: "GenAI Architecture",
+    answer:
+      "Four legacy TMS systems across 25+ microservices were consolidated behind standardized Model Context Protocol (MCP) tool schemas. Stateful LangGraph workflows injected domain glossaries into NMT + LLM passes, while multimodel consensus scoring (COMET, semantic accuracy, and fluency) automatically certified high-confidence segments and routed only low-confidence edge cases for review — tracked end to end in LangSmith.",
+  },
+  {
+    id: "rag-safety",
+    question:
+      "How do you prevent hallucinations and PII leaks in regulated clinical RAG?",
+    tag: "RAG & Guardrails",
+    answer:
+      "Three layers work together: (1) section-aware PDF chunking paired with Qdrant hybrid retrieval (OpenAI dense vectors + lexical keyword matching) so exact clinical codes and dosages are never smoothed away; (2) FastAPI/Pydantic guardrails at the LLM boundary enforcing PII redaction, jailbreak defense, and prompt-injection filtering; and (3) mandatory section citations so clinicians verify every answer before acting.",
+  },
+  {
+    id: "micro-fe",
+    question:
+      "How do you structure React Micro-Frontends so parallel teams ship without regressions?",
+    tag: "Frontend Systems",
+    answer:
+      "Each domain squad owns an independently deployable remote bound by a minimal typed shell contract (navigation, theme tokens, notifications) and isolated Redux Toolkit state slices — the same Module Federation pattern you can inspect live in ToolNest's 4 federated apps (/tools/). Automated CI smoke suites verify contract compatibility before release, cutting post-deployment defects by 40%.",
+  },
+  {
+    id: "eu-auth",
+    question:
+      "What is your work authorization in Europe, location, and notice period?",
+    tag: "Hiring & Mobility",
+    answer:
+      "I am based in Vilnius, Lithuania with a valid Lithuanian Temporary Residence Permit (TRP) providing full-time work authorization in Lithuania without visa sponsorship. I am available immediately for Vilnius onsite, hybrid, or remote engineering roles across Europe and globally.",
+  },
+  {
+    id: "ownership-split",
+    question:
+      "Where do you contribute strongest — Frontend, Backend, or Applied AI?",
+    tag: "Role Fit",
+    answer:
+      "End-to-end vertical ownership: 9+ years shipping high-density React/TypeScript interfaces and distributed Node.js/GraphQL/Kafka backends in regulated industries, now combined with production Python/FastAPI/LangGraph/Qdrant AI services and ongoing Master's research in Artificial Intelligence at VILNIUS TECH.",
   },
 ];
